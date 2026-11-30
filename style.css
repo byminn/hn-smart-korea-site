@@ -154,9 +154,8 @@ main section[tabindex="-1"]:focus-visible{outline:none}
 
 @media(prefers-reduced-motion:no-preference){
  .cover-scroll-ready .cover-feature{justify-content:flex-start;gap:8px}
- .cover-scroll-ready .cover-feature.cover-left{align-items:flex-start;text-align:left}
- .cover-scroll-ready .cover-feature.cover-right{align-items:flex-end;text-align:right}
- .cover-scroll-ready .cover-feature .chapter-heading,.cover-scroll-ready .cover-feature .chapter-detail{transform:translateX(var(--chapter-offset,0px))}
+ .cover-scroll-ready .cover-feature.cover-left{left:0;align-items:flex-start;text-align:left}
+ .cover-scroll-ready .cover-feature.cover-right{right:0;align-items:flex-end;text-align:right}
  .cover-scroll-ready .cover-feature .chapter-heading h2{font-size:clamp(1.45rem,2.45vw,2.65rem)}
  .cover-scroll-ready .cover-feature .chapter-detail{max-width:min(100%,34ch)}
  .cover-scroll-ready .cover-left .actions{justify-content:flex-start}
