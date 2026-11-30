@@ -81,3 +81,13 @@ footer{border-top:1px solid var(--line)}
  .cover-controls button{padding-inline:7px}
 }
 .cover-stage:not(.cover-ready) canvas{visibility:hidden}
+
+.cover-controls{align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.cover-scroll-hint{color:#cfdcdb;font-size:.8rem}
+@media(prefers-reduced-motion:no-preference){
+ .cover-scroll-ready{background:#111e20}
+ .cover-scroll-ready::after{content:"";display:block;height:clamp(380px,62vh,620px)}
+ .cover-scroll-ready>.hero{position:sticky;top:var(--cover-pin-top,78px)}
+}
+@media(prefers-reduced-motion:reduce){.cover-scroll-hint{display:none}}
+@media(max-width:680px){.cover-scroll-hint{font-size:.75rem}}
