@@ -181,7 +181,7 @@ main section[tabindex="-1"]:focus-visible{outline:none}
 .safety-overview .section-head{grid-template-columns:minmax(0,1fr);gap:clamp(10px,1.3vw,18px);text-align:left}
 .safety-overview .section-head>p{max-width:68ch}
 .safety-overview .eyebrow{font-size:.75rem}
-.safety-overview :is(h2,h3){font-size:calc(clamp(1.5rem,2.2vw,2rem) + 3pt);line-height:1.25}
+.safety-overview :is(h2,h3),.subpage h2{font-size:calc(clamp(1.5rem,2.2vw,2rem) + 3pt);line-height:1.25}
 .safety-topics{display:grid;gap:clamp(54px,8vw,112px);margin-top:clamp(24px,4vw,60px)}
 .safety-topics article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(28px,6vw,78px)}
 @media(width > 680px){
@@ -321,7 +321,6 @@ main section[tabindex="-1"]:focus-visible{outline:none}
 
 #vision p,.product-design p{max-width:65ch;color:var(--muted)}
 #features,#procurement{scroll-margin-top:88px}
-#features h2,.product-design h2,.credential-detail h2{font-size:clamp(1.4rem,2.6vw,2rem)}
 .product-design,.credential-detail{margin-top:clamp(32px,5vw,64px)}
 .credential-detail dl,.credential-detail .cert-grid{margin-top:18px}
 .credential-detail dl div{display:grid;grid-template-columns:minmax(0,12rem) minmax(0,1fr);gap:8px;padding:12px 0;border-top:1px solid var(--line)}
