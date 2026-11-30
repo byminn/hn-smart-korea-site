@@ -258,8 +258,11 @@ main section[tabindex="-1"]:focus-visible{outline:none}
 
 .intro-title-line,.intro-sentence{display:block}
 .intro-title-line{white-space:nowrap}
-@media(min-width:681px){
- .intro-sentence{white-space:nowrap}
+@media(min-width:1120px) and (prefers-reduced-motion:no-preference){
+ .home-page .cover-scroll-ready [data-chapter="intro"]{margin-inline-start:-12px}
+ .home-page .cover-scroll-ready [data-chapter="intro"] .chapter-detail p{
+  max-width:calc(min(100vw - 2 * var(--gutter), var(--page)) / 2 - 190px);
+ }
 }
 @media(max-width:680px){
  .home-page .chapter-heading h1{font-size:calc(clamp(1.52rem,7vw,2.65rem) + 2pt)}
