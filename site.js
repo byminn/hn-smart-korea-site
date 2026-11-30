@@ -291,13 +291,14 @@ find('#install-detail')?.addEventListener('click', () => {
  showGallery(t('설치 유형별 사진','Installation types'), files, installLabels.map((label) => t(...label)));
 });
 find('#menu').addEventListener('click', () => setMenu(find('#menu').getAttribute('aria-expanded') !== 'true'));
+const desktopSubmenuHover = matchMedia('(min-width: 1021px)');
 for (const menu of submenus) {
  const {container, toggle, panel} = menu;
  container.addEventListener('pointerenter', (event) => {
-  if (event.pointerType === 'mouse' && matchMedia('(min-width: 1021px)').matches) setSubmenu(menu, true);
+  if (event.pointerType === 'mouse' && desktopSubmenuHover.matches) setSubmenu(menu, true);
  });
  container.addEventListener('pointerleave', (event) => {
-  if (event.pointerType === 'mouse' && !panel.contains(document.activeElement)) setSubmenu(menu, false);
+  if (event.pointerType === 'mouse' && desktopSubmenuHover.matches && !panel.contains(document.activeElement)) setSubmenu(menu, false);
  });
  toggle.addEventListener('click', () => setSubmenu(menu, panel.hidden));
  container.addEventListener('focusout', (event) => {
