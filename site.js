@@ -45,6 +45,12 @@ const productLabels = [
  ['경첩 일체형 도어','Hinged safety cover'],
  ['안전커버 측면','Safety cover, angled view'],
 ];
+const legacyPages = ['company', 'product', 'projects', 'credentials', 'news', 'contact'];
+const oldSection = location.hash.slice(1);
+if (find('#home') && legacyPages.includes(oldSection)) {
+ location.replace(oldSection + '.html' + location.search);
+}
+
 const state = { language: 'ko', year: '2026', allCases: false, product: 5 };
 const t = (ko, en) => state.language === 'en' ? en : ko;
 const dialog = find('#viewer');
@@ -187,15 +193,15 @@ function renderEvents() {
 function renderLanguage(language) {
  state.language = language;
  document.documentElement.lang = language;
- document.title = t('HN스마트코리아 | 맨홀 추락방지 안전커버','HN Smart Korea | Manhole fall-prevention cover');
  for (const [element, ko, en] of phrases) {
   if (language === 'en') element.textContent = en;
   else element.innerHTML = ko;
  }
  for (const button of all('[data-lang]')) button.setAttribute('aria-pressed', String(button.dataset.lang === language));
  find('#close-viewer').setAttribute('aria-label', t('닫기','Close'));
- find('#hero-product').alt = t('노란색 맨홀 추락방지 안전커버','Yellow manhole fall-prevention cover');
- find('#certs').replaceChildren(...assets.certs.map((cert, index) => {
+ const hero = find('#hero-product');
+ if (hero) hero.alt = t('노란색 맨홀 추락방지 안전커버','Yellow manhole fall-prevention cover');
+ find('#certs')?.replaceChildren(...assets.certs.map((cert, index) => {
   const link = node('a');
   link.href = asset(cert.file);
   link.target = '_blank';
@@ -203,14 +209,14 @@ function renderLanguage(language) {
   link.append(document.createTextNode(t(cert.name, certNames[index])), node('span', 'PDF'));
   return link;
  }));
- find('#history').replaceChildren(...milestones.map(([year, ko, en]) => {
+ find('#history')?.replaceChildren(...milestones.map(([year, ko, en]) => {
   const item = node('div');
   item.append(node('dt', year), node('dd', t(ko, en)));
   return item;
  }));
- renderProduct();
- renderCases();
- renderEvents();
+ if (find('#product-image')) renderProduct();
+ if (find('#cases')) renderCases();
+ if (find('#events')) renderEvents();
 }
 
 function setMenu(open) {
@@ -218,13 +224,17 @@ function setMenu(open) {
  find('#nav').classList.toggle('open', open);
 }
 
-all('[data-lang]').forEach((control) => control.addEventListener('click', () => renderLanguage(control.dataset.lang)));
+all('[data-lang]').forEach((control) => control.addEventListener('click', () => {
+ const language = control.dataset.lang;
+ renderLanguage(language);
+ try { localStorage.setItem('hn-language', language); } catch {}
+}));
 all('[data-video]').forEach((control) => control.addEventListener('click', () => showVideo(control.dataset.video)));
-find('#more-cases').addEventListener('click', () => {
+find('#more-cases')?.addEventListener('click', () => {
  state.allCases = !state.allCases;
  renderCases();
 });
-find('#install-detail').addEventListener('click', () => {
+find('#install-detail')?.addEventListener('click', () => {
  const files = installLabels.map((_, index) => 'install-detail-' + (index + 1) + '.webp');
  showGallery(t('설치 유형별 사진','Installation types'), files, installLabels.map((label) => t(...label)));
 });
@@ -243,4 +253,6 @@ dialog.addEventListener('keydown', (event) => {
  event.preventDefault();
  moveGallery(event.key === 'ArrowLeft' ? -1 : 1);
 });
-renderLanguage('ko');
+let savedLanguage;
+try { savedLanguage = localStorage.getItem('hn-language'); } catch {}
+renderLanguage(savedLanguage === 'en' ? 'en' : 'ko');
