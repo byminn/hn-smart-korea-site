@@ -258,11 +258,6 @@ main section[tabindex="-1"]:focus-visible{outline:none}
 
 .intro-title-line,.intro-sentence{display:block}
 .intro-title-line{white-space:nowrap}
-@media(min-width:1120px) and (prefers-reduced-motion:no-preference){
- .home-page .cover-scroll-ready #cover-hero .hero-inner{
-  width:calc(100% - 2 * clamp(20px,3vw,42px));
- }
-}
 @media(max-width:680px){
  .home-page .chapter-heading h1{font-size:calc(clamp(1.52rem,7vw,2.65rem) + 2pt)}
 }
