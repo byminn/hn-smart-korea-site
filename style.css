@@ -142,18 +142,22 @@ footer{border-top:1px solid var(--line)}
 }
 
 .safety-overview{padding-bottom:clamp(32px,5vw,72px)}
-.safety-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,38px)}
-.safety-topics article{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:white}
-.safety-topic-image{aspect-ratio:16 / 9;overflow:hidden;background:var(--soft)}
+.safety-topics{display:grid;gap:clamp(54px,8vw,112px);margin-top:clamp(24px,4vw,60px)}
+.safety-topics article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(28px,6vw,78px)}
+.safety-topic-image{aspect-ratio:5 / 4;overflow:hidden;border-radius:6px;background:var(--soft)}
 .safety-topic-image img{width:100%;height:100%;object-fit:cover}
-.safety-topic-image--product img{object-fit:contain;padding:12px}
+.safety-topic-image--product img{object-fit:contain;padding:clamp(14px,2.6vw,28px)}
 .safety-topic-image--field img{object-position:center 54%}
 .safety-topic-image--expo img{object-position:center 42%}
-.safety-topic-content{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:clamp(17px,2.4vw,30px)}
-.safety-topics h3{font-size:clamp(1.18rem,1.8vw,1.55rem);margin:0 0 9px}
-.safety-topics p{color:var(--muted);margin:0 0 12px}
-.safety-topics .text-link{margin-top:auto;padding:7px 0;min-height:44px;align-items:center}
-@media(max-width:680px){.safety-topics{grid-template-columns:1fr}}
+.safety-topic-content{min-width:0}
+.safety-topics h3{font-size:clamp(1.55rem,2.9vw,2.75rem);line-height:1.19;margin:0 0 18px}
+.safety-topics p{color:var(--muted);margin:0;max-width:56ch}
+.safety-topics .text-link{margin-top:15px;padding:7px 0;min-height:44px;align-items:center}
+@media(max-width:680px){
+ .safety-topics{gap:42px}
+ .safety-topics article{grid-template-columns:1fr;gap:18px}
+ .safety-topics h3{margin-bottom:10px}
+}
 
 
 .brand-emblem{
@@ -248,7 +252,7 @@ footer{border-top:1px solid var(--line)}
  .proof span,.company dd{font-size:calc(.9rem + var(--desktop-type-increase))}
  h2,.subpage h1{font-size:calc(clamp(2rem,3.6vw,3.7rem) + var(--desktop-type-increase))}
  .hero h1{font-size:calc(clamp(2.75rem,5vw,5.2rem) + var(--desktop-type-increase))}
- .safety-topics h3{font-size:calc(clamp(1.18rem,1.8vw,1.55rem) + var(--desktop-type-increase))}
+ .safety-topics h3{font-size:calc(clamp(1.55rem,2.9vw,2.75rem) + var(--desktop-type-increase))}
  .home-links strong{font-size:calc(1.27rem + var(--desktop-type-increase))}
  .card small{font-size:calc(.84rem + var(--desktop-type-increase))}
  .cert-grid span{font-size:calc(.75rem + var(--desktop-type-increase))}
