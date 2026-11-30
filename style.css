@@ -256,9 +256,6 @@ main section[tabindex="-1"]:focus-visible{outline:none}
 }
 @media(prefers-reduced-motion:reduce){.home-page .header{transition:none}}
 
-.home-page .header-inner,.home-page #cover-hero .hero-inner{
- width:min(calc(100% - 2 * clamp(16px,3.25vw,52px)),1680px);
-}
 .intro-title-line,.intro-sentence{display:block}
 .intro-title-line{white-space:nowrap}
 @media(min-width:681px){
