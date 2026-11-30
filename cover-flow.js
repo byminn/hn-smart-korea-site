@@ -4,78 +4,121 @@
   const context = canvas.getContext('2d');
   if (!context) return;
 
-  const ribbons = [
-    { center: 0.23, slope: 0.12, amplitude: 0.087, width: 0.059, phase: 1.4, travel: -4.1, color: '103, 177, 255' },
-    { center: 0.38, slope: -0.16, amplitude: 0.102, width: 0.073, phase: 3.6, travel: 4.8, color: '103, 234, 221' },
-    { center: 0.52, slope: -0.23, amplitude: 0.092, width: 0.078, phase: 0.3, travel: 5.8, color: '83, 243, 230' },
-    { center: 0.62, slope: 0.13, amplitude: 0.125, width: 0.094, phase: 2.4, travel: -4.5, color: '95, 169, 255' },
-    { center: 0.81, slope: -0.11, amplitude: 0.084, width: 0.065, phase: 4.2, travel: 6.2, color: '99, 233, 186' },
-  ];
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const palette = ['#84f5eb', '#79b4ff', '#9cf0c6', '#d1f4ff'];
+  const repaintInterval = 1000 / 30;
+  let particles = [];
   let width = 0;
   let height = 0;
+  let frame = 0;
+  let lastPaint = 0;
+  let elapsed = 0;
   let progress = 0;
-  let paints = [];
+  let impulse = 0;
+  let drift = 0;
+  let visible = true;
+
+  function createParticles() {
+    const density = Math.min(450, Math.max(60, Math.round(width * height / 3800)));
+    const columns = Math.ceil(Math.sqrt(density * width / height));
+    const rows = Math.ceil(density / columns);
+    let seed = 723;
+
+    function random() {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    }
+
+    const field = [];
+    for (let row = 0; row < rows; row++) {
+      for (let column = 0; column < columns; column++) {
+        field.push({
+          x: (column + random()) / columns,
+          y: (row + random()) / rows,
+          radius: 0.6 + random() ** 1.45 * 1.2,
+          opacity: 0.12 + random() ** 2 * 0.51,
+          phase: random() * 2 * Math.PI,
+          speed: 0.3 + random() * 0.45,
+          depth: 0.25 + random() * 0.75,
+          color: palette[Math.floor(random() * palette.length)],
+        });
+      }
+    }
+    return field;
+  }
 
   function render() {
     if (!width || !height) return;
     context.clearRect(0, 0, width, height);
-    const columns = Math.max(26, Math.round(width / 15));
-    const rows = width < 600 ? 4 : 6;
+    const energy = Math.abs(impulse);
+    const scale = width < 600 ? 0.8 : 1;
 
-    for (let index = 0; index < ribbons.length; index++) {
-      const ribbon = ribbons[index];
-      const phase = progress * ribbon.travel + ribbon.phase;
+    for (const dot of particles) {
+      const phase = elapsed * dot.speed + dot.phase;
+      const motion = (3.2 + 17 * energy) * dot.depth * scale;
+      const sweep = drift * (9 + 19 * dot.depth) * scale;
+      const x = dot.x * width + Math.cos(phase) * motion + sweep * 0.42;
+      const y = dot.y * height + Math.sin(phase * 1.13) * motion - sweep;
       context.beginPath();
-
-      for (let row = 0; row < rows; row++) {
-        const strand = row / (rows - 1) - 0.5;
-        for (let column = 0; column < columns; column++) {
-          const fraction = (column + 0.35 * (row % 2)) / columns;
-          const x = width * fraction;
-          const bend = Math.sin(fraction * 7.5 + phase);
-          const curl = Math.sin(fraction * 13.2 - phase * 0.7 + strand * 1.5);
-          const spread = 0.6 + 0.4 * Math.sin(fraction * Math.PI);
-          const y = height * (ribbon.center + (fraction - 0.5) * ribbon.slope +
-            ribbon.amplitude * (bend + 0.22 * curl) + strand * ribbon.width * spread);
-          const glow = 0.5 + 0.5 * Math.cos(fraction * 16 - phase * 1.4 + row * 0.36);
-          const radius = 0.72 + glow * 1.02;
-          context.moveTo(x + radius, y);
-          context.arc(x, y, radius, 0, 2 * Math.PI);
-        }
-      }
-      context.fillStyle = paints[index];
+      context.arc(x, y, dot.radius * (1 + 0.17 * energy), 0, 2 * Math.PI);
+      context.fillStyle = dot.color;
+      context.globalAlpha = Math.min(0.85, dot.opacity * (0.91 + Math.sin(phase) * 0.09 + 0.33 * energy));
       context.fill();
+    }
+    context.globalAlpha = 1;
+  }
+
+  function animate(now) {
+    if (!lastPaint || now - lastPaint >= repaintInterval) {
+      const delta = lastPaint ? Math.min((now - lastPaint) / 1000, 0.067) : 0;
+      elapsed += delta * (1 + Math.abs(impulse) * 3.4);
+      drift += (impulse - drift) * (1 - Math.exp(-delta * 7));
+      impulse *= Math.exp(-delta * 3.5);
+      lastPaint = now;
+      render();
+    }
+    frame = requestAnimationFrame(animate);
+  }
+
+  function syncMotion() {
+    cancelAnimationFrame(frame);
+    lastPaint = 0;
+    if (reducedMotion.matches) {
+      elapsed = 0;
+      impulse = 0;
+      drift = 0;
+      render();
+    } else if (visible && !document.hidden) {
+      frame = requestAnimationFrame(animate);
     }
   }
 
   function resize() {
     const bounds = canvas.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return;
     width = bounds.width;
     height = bounds.height;
-    if (!width || !height) return;
     const dpr = Math.min(devicePixelRatio || 1, 1.25);
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
-    paints = ribbons.map(({ color }) => {
-      const paint = context.createLinearGradient(0, 0, width, 0);
-      paint.addColorStop(0, 'transparent');
-      paint.addColorStop(0.19, 'rgba(' + color + ', 0.39)');
-      paint.addColorStop(0.43, 'rgba(' + color + ', 0.81)');
-      paint.addColorStop(0.64, 'rgba(' + color + ', 0.75)');
-      paint.addColorStop(0.83, 'rgba(' + color + ', 0.35)');
-      paint.addColorStop(1, 'transparent');
-      return paint;
-    });
+    particles = createParticles();
     render();
   }
 
   hero.addEventListener('cover-progress', event => {
-    const next = Math.round(event.detail * 1000) / 1000;
-    if (next === progress) return;
-    progress = next;
-    render();
+    const delta = event.detail - progress;
+    progress = event.detail;
+    if (reducedMotion.matches || Math.abs(delta) < 0.0001) return;
+    impulse = Math.max(-1, Math.min(1, impulse + delta * 9));
   });
   new ResizeObserver(resize).observe(canvas);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    syncMotion();
+  }).observe(canvas);
+  document.addEventListener('visibilitychange', syncMotion);
+  reducedMotion.addEventListener('change', syncMotion);
   resize();
+  syncMotion();
 })();
