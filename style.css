@@ -142,7 +142,8 @@ footer{border-top:1px solid var(--line)}
 }
 
 .safety-overview{font-size:1rem;line-height:1.65;padding-bottom:clamp(32px,5vw,72px)}
-.safety-overview .section-head{text-align:right}
+.safety-overview .section-head{grid-template-columns:minmax(0,1fr);gap:clamp(10px,1.3vw,18px);text-align:left}
+.safety-overview .section-head>p{max-width:68ch}
 .safety-overview .eyebrow{font-size:.75rem}
 .safety-overview :is(h2,h3){font-size:calc(clamp(1.5rem,2.2vw,2rem) + 3pt);line-height:1.25}
 .safety-topics{display:grid;gap:clamp(54px,8vw,112px);margin-top:clamp(24px,4vw,60px)}
