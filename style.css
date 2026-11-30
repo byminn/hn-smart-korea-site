@@ -102,7 +102,7 @@ footer{border-top:1px solid var(--line)}
  .cover-scroll-ready + .proof{position:relative;z-index:3;margin-top:calc(-1 * clamp(80px,13svh,145px));box-shadow:0 -9px 28px #10262412}
  .cover-scroll-ready .hero.hero:has(.cover-stage) .hero-inner{position:relative;display:block;height:calc(100svh - var(--cover-header-height,78px));min-height:435px;opacity:var(--cover-scene-opacity,1)}
  .cover-scroll-ready .hero-art{position:absolute;inset:0;display:block;height:auto;padding:0}
- .cover-scroll-ready .cover-stage{position:absolute;top:50%;left:50%;width:min(100%,980px);height:79%;transform:translate(-50%,-50%)}
+ .cover-scroll-ready .cover-stage{position:absolute;top:50%;left:50%;width:min(100%,1030px);height:85%;transform:translate(-50%,-50%)}
  .cover-scroll-ready .cover-bar{position:absolute;inset:auto 0 10px}
  .cover-scroll-ready .cover-chapter{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:clamp(12px,3svh,34px) 0 clamp(56px,8svh,84px);pointer-events:none;opacity:var(--chapter-opacity,1)}
  .cover-scroll-ready .chapter-heading,.cover-scroll-ready .chapter-detail{transform:translateY(var(--chapter-offset,0px))}
@@ -116,7 +116,7 @@ footer{border-top:1px solid var(--line)}
 }
 @media(max-width:680px) and (prefers-reduced-motion:no-preference){
  .cover-scroll-ready .hero.hero:has(.cover-stage) .hero-inner{min-height:460px}
- .cover-scroll-ready .cover-stage{height:60%}
+ .cover-scroll-ready .cover-stage{height:64%}
  .cover-scroll-ready .cover-chapter{padding-bottom:70px}
  .cover-scroll-ready .chapter-detail p{font-size:.88rem;line-height:1.4}
  .cover-scroll-ready .chapter-detail .actions{gap:6px}
