@@ -200,7 +200,7 @@ function renderLanguage(language) {
  }
  for (const [image, ko, en] of imageLabels) image.alt = t(ko, en);
  for (const button of all('[data-lang]')) button.setAttribute('aria-pressed', String(button.dataset.lang === language));
- find('#company-toggle').setAttribute('aria-label', t('회사소개 하위 메뉴','Company submenu'));
+ for (const {toggle, label} of submenus) toggle.setAttribute('aria-label', t(label, toggle.dataset.labelEn));
  find('#close-viewer').setAttribute('aria-label', t('닫기','Close'));
  const hero = find('#hero-product');
  if (hero) hero.alt = t('노란색 맨홀 추락방지 안전커버','Yellow manhole fall-prevention cover');
@@ -222,19 +222,21 @@ function renderLanguage(language) {
  if (find('#events')) renderEvents();
 }
 
-const companyNav = find('#company-nav');
-const companyToggle = find('#company-toggle');
-const companySubmenu = find('#company-submenu');
+const submenus = all('.nav-dropdown').map((container) => {
+ const toggle = container.querySelector('.submenu-toggle');
+ const panel = document.getElementById(toggle.getAttribute('aria-controls'));
+ return {container, toggle, panel, label: toggle.getAttribute('aria-label')};
+});
 
-function setCompanyMenu(open) {
- companyToggle.setAttribute('aria-expanded', String(open));
- companySubmenu.hidden = !open;
+function setSubmenu({toggle, panel}, open) {
+ toggle.setAttribute('aria-expanded', String(open));
+ panel.hidden = !open;
 }
 
 function setMenu(open) {
  find('#menu').setAttribute('aria-expanded', String(open));
  find('#nav').classList.toggle('open', open);
- if (!open) setCompanyMenu(false);
+ if (!open) submenus.forEach((menu) => setSubmenu(menu, false));
 }
 
 all('[data-lang]').forEach((control) => control.addEventListener('click', () => {
@@ -252,24 +254,29 @@ find('#install-detail')?.addEventListener('click', () => {
  showGallery(t('설치 유형별 사진','Installation types'), files, installLabels.map((label) => t(...label)));
 });
 find('#menu').addEventListener('click', () => setMenu(find('#menu').getAttribute('aria-expanded') !== 'true'));
-companyNav.addEventListener('pointerenter', (event) => {
- if (event.pointerType === 'mouse' && matchMedia('(min-width: 1021px)').matches) setCompanyMenu(true);
-});
-companyNav.addEventListener('pointerleave', (event) => {
- if (event.pointerType === 'mouse' && !companySubmenu.contains(document.activeElement)) setCompanyMenu(false);
-});
-companyToggle.addEventListener('click', () => setCompanyMenu(companySubmenu.hidden));
-companyNav.addEventListener('focusout', (event) => {
- if (!companyNav.contains(event.relatedTarget)) setCompanyMenu(false);
-});
-companyNav.addEventListener('keydown', (event) => {
- if (event.key !== 'Escape' || companySubmenu.hidden) return;
- event.preventDefault();
- companyToggle.focus();
- setCompanyMenu(false);
-});
+for (const menu of submenus) {
+ const {container, toggle, panel} = menu;
+ container.addEventListener('pointerenter', (event) => {
+  if (event.pointerType === 'mouse' && matchMedia('(min-width: 1021px)').matches) setSubmenu(menu, true);
+ });
+ container.addEventListener('pointerleave', (event) => {
+  if (event.pointerType === 'mouse' && !panel.contains(document.activeElement)) setSubmenu(menu, false);
+ });
+ toggle.addEventListener('click', () => setSubmenu(menu, panel.hidden));
+ container.addEventListener('focusout', (event) => {
+  if (!container.contains(event.relatedTarget)) setSubmenu(menu, false);
+ });
+ container.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape' || panel.hidden) return;
+  event.preventDefault();
+  toggle.focus();
+  setSubmenu(menu, false);
+ });
+}
 document.addEventListener('pointerdown', (event) => {
- if (!companyNav.contains(event.target)) setCompanyMenu(false);
+ for (const menu of submenus) {
+  if (!menu.container.contains(event.target)) setSubmenu(menu, false);
+ }
 });
 all('#nav a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
 find('#close-viewer').addEventListener('click', () => dialog.close());
