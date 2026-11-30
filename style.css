@@ -142,8 +142,9 @@ footer{border-top:1px solid var(--line)}
 }
 
 .safety-overview{font-size:1rem;line-height:1.65;padding-bottom:clamp(32px,5vw,72px)}
+.safety-overview .section-head{text-align:right}
 .safety-overview .eyebrow{font-size:.75rem}
-.safety-overview h2{font-size:clamp(1.5rem,2.2vw,2rem);line-height:1.25}
+.safety-overview h2{font-size:calc(clamp(1.5rem,2.2vw,2rem) + 3pt);line-height:1.25}
 .safety-topics{display:grid;gap:clamp(54px,8vw,112px);margin-top:clamp(24px,4vw,60px)}
 .safety-topics article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(28px,6vw,78px)}
 .safety-topic-image{aspect-ratio:5 / 4;overflow:hidden;border-radius:6px;background:var(--soft)}
