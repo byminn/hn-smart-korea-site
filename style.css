@@ -262,8 +262,8 @@ main section[tabindex="-1"]:focus-visible{outline:none}
  .intro-sentence{white-space:nowrap}
 }
 @media(min-width:1120px) and (prefers-reduced-motion:no-preference){
- .home-page .cover-scroll-ready [data-chapter="intro"]{
-  margin-inline-start:calc(clamp(20px,3vw,42px) - max(var(--gutter),(100vw - var(--page)) / 2));
+ .home-page .cover-scroll-ready #cover-hero .hero-inner{
+  width:calc(100% - 2 * clamp(20px,3vw,42px));
  }
 }
 @media(max-width:680px){
