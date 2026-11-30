@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="style.css">
 <script defer src="data.js"></script>
 <script defer src="site.js"></script>
+<script defer src="cover-scene.min.js"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main" data-en="Skip to content">본문으로 건너뛰기</a>
@@ -35,7 +36,16 @@
 <p data-en="Our manhole safety cover creates a second barrier against falls when the street-level lid is displaced.">집중호우로 맨홀 뚜껑이 이탈해도 보행자를 지킬 수 있도록.<br class="desktop"> 생활 속 위험을 줄이는 안전기술을 개발합니다.</p>
 <div class="actions"><a class="button yellow" href="product.html" data-en="Explore the product">제품 알아보기</a><button class="button outline" type="button" data-video="overview"><span class="play" aria-hidden="true"></span><span data-en="Watch product video">제품 영상 보기</span></button></div>
 </div>
-<div class="hero-art"><span class="ring"></span><span class="ring ring-small"></span><img id="hero-product" src="assets/hero.webp" alt="노란색 맨홀 추락방지 안전커버" fetchpriority="high"><div class="art-caption"><span>HN-684</span><span data-en="Manhole fall-prevention cover">맨홀 추락방지 안전커버</span></div></div>
+<div class="hero-art">
+<div class="cover-stage"><span class="ring"></span><span class="ring ring-small"></span><img id="hero-product" src="assets/hero.webp" alt="노란색 맨홀 추락방지 안전커버" fetchpriority="high"></div>
+<div class="cover-bar">
+<div class="art-caption"><span>HN-684</span><span data-en="Manhole fall-prevention cover">맨홀 추락방지 안전커버</span></div>
+<div class="cover-controls" hidden>
+<button type="button" id="cover-lid" aria-pressed="false"><span class="when-closed" data-en="Open cover">뚜껑 열기</span><span class="when-open" data-en="Close cover" hidden>뚜껑 닫기</span></button>
+<button type="button" id="cover-motion" aria-pressed="false"><span class="when-playing" data-en="Pause motion" hidden>일시정지</span><span class="when-paused" data-en="Play motion">재생</span></button>
+</div>
+</div>
+</div>
 </div></section>
 <section class="proof" aria-label="Product highlights"><div class="wrap proof-grid">
 <div><strong data-en="10 kN or more">10kN 이상</strong><span data-en="Upward and downward load resistance">상·하 방향 하중 지지력</span></div>
