@@ -224,11 +224,11 @@ footer{border-top:1px solid var(--line)}
 
 .home-page [data-chapter="intro"] .chapter-detail p{padding-block:clamp(6px,1.2svh,12px) clamp(8px,1.65svh,16px)}
 
-.brand-name{display:none}
+.brand-name{font-size:clamp(.76rem,3.6vw,.94rem);font-weight:600;letter-spacing:-.035em}
 @media(min-width:1120px){
  :root{--desktop-type-increase:2pt}
  body{font-size:calc(1rem + var(--desktop-type-increase))}
- .brand-name{display:block;font-size:calc(1rem + var(--desktop-type-increase));letter-spacing:-.035em}
+ .brand-name{font-size:calc(1rem + var(--desktop-type-increase))}
  .header-inner{gap:18px}
  .header nav{gap:clamp(16px,1.8vw,31px)}
  .header nav a,.button{font-size:calc(.94rem + var(--desktop-type-increase))}
