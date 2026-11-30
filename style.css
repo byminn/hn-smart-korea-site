@@ -142,12 +142,18 @@ footer{border-top:1px solid var(--line)}
 }
 
 .safety-overview{padding-bottom:clamp(32px,5vw,72px)}
-.safety-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(26px,6vw,76px)}
-.safety-topics article{display:flex;flex-direction:column;align-items:flex-start;border-top:1px solid #a7bcb8;padding:24px 0}
+.safety-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,38px)}
+.safety-topics article{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:white}
+.safety-topic-image{aspect-ratio:16 / 9;overflow:hidden;background:var(--soft)}
+.safety-topic-image img{width:100%;height:100%;object-fit:cover}
+.safety-topic-image--product img{object-fit:contain;padding:12px}
+.safety-topic-image--field img{object-position:center 54%}
+.safety-topic-image--expo img{object-position:center 42%}
+.safety-topic-content{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:clamp(17px,2.4vw,30px)}
 .safety-topics h3{font-size:clamp(1.18rem,1.8vw,1.55rem);margin:0 0 9px}
 .safety-topics p{color:var(--muted);margin:0 0 12px}
 .safety-topics .text-link{margin-top:auto;padding:7px 0;min-height:44px;align-items:center}
-@media(max-width:680px){.safety-topics{grid-template-columns:1fr}.safety-topics article{padding:18px 0}}
+@media(max-width:680px){.safety-topics{grid-template-columns:1fr}}
 
 
 .brand-emblem{

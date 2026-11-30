@@ -2,6 +2,7 @@ const find = (selector) => document.querySelector(selector);
 const all = (selector) => [...document.querySelectorAll(selector)];
 const asset = (file) => 'assets/' + file;
 const phrases = all('[data-en]').map((element) => [element, element.innerHTML, element.dataset.en]);
+const imageLabels = all('[data-alt-en]').map(image => [image, image.alt, image.dataset.altEn]);
 const caseNames = ['Ilsan-ri, Yongin', 'Sinjeong-dong, Seoul', 'Gwancheong-ri, Ganghwa', 'Woljeon-dong, Gwangsan-gu', 'Pyeonghwa-dong, Jeonju', 'Pyeonghwa-dong, Jeonju (2)', 'Okam-ri, Hongseong'];
 const eventNames = ['World City Tech Expo', 'Jeonnam–Gwangju Future Industry Expo', 'MEGA-US EXPO 2026', 'Urban Safety Technology Expo', 'FIX 2025', 'Gwangju–Jeonnam Export Festival', 'Korea Safety Industry Expo', 'Vietnam TechnoPark Trade Mission', 'Export Boom-Up Korea Week', 'RISCON Tokyo', 'Korea Public Procurement Expo', 'Export Boom-Up Korea Week', 'Gwangju Startup Product Exhibition'];
 const eventDates = ['2026.10.14–16', '2026.09.02–05', '2026.08.27–29', '2026.10.14–16', '2025.10.22–25', '2025.09.16–17', '2025.09.17–19', '', '', '2025.10.01–03', '', '2024.10', ''];
@@ -197,6 +198,7 @@ function renderLanguage(language) {
   if (language === 'en') element.textContent = en;
   else element.innerHTML = ko;
  }
+ for (const [image, ko, en] of imageLabels) image.alt = t(ko, en);
  for (const button of all('[data-lang]')) button.setAttribute('aria-pressed', String(button.dataset.lang === language));
  find('#company-toggle').setAttribute('aria-label', t('회사소개 하위 메뉴','Company submenu'));
  find('#close-viewer').setAttribute('aria-label', t('닫기','Close'));
