@@ -5,9 +5,11 @@
   if (!context) return;
 
   const ribbons = [
+    { center: 0.23, slope: 0.12, amplitude: 0.087, width: 0.059, phase: 1.4, travel: -4.1, color: '103, 177, 255' },
+    { center: 0.38, slope: -0.16, amplitude: 0.102, width: 0.073, phase: 3.6, travel: 4.8, color: '103, 234, 221' },
     { center: 0.52, slope: -0.23, amplitude: 0.092, width: 0.078, phase: 0.3, travel: 5.8, color: '83, 243, 230' },
     { center: 0.62, slope: 0.13, amplitude: 0.125, width: 0.094, phase: 2.4, travel: -4.5, color: '95, 169, 255' },
-    { center: 0.72, slope: -0.11, amplitude: 0.072, width: 0.065, phase: 4.2, travel: 6.2, color: '99, 233, 186' },
+    { center: 0.81, slope: -0.11, amplitude: 0.084, width: 0.065, phase: 4.2, travel: 6.2, color: '99, 233, 186' },
   ];
   let width = 0;
   let height = 0;
@@ -36,7 +38,7 @@
           const y = height * (ribbon.center + (fraction - 0.5) * ribbon.slope +
             ribbon.amplitude * (bend + 0.22 * curl) + strand * ribbon.width * spread);
           const glow = 0.5 + 0.5 * Math.cos(fraction * 16 - phase * 1.4 + row * 0.36);
-          const radius = 0.58 + glow * 0.92;
+          const radius = 0.72 + glow * 1.02;
           context.moveTo(x + radius, y);
           context.arc(x, y, radius, 0, 2 * Math.PI);
         }
@@ -58,10 +60,10 @@
     paints = ribbons.map(({ color }) => {
       const paint = context.createLinearGradient(0, 0, width, 0);
       paint.addColorStop(0, 'transparent');
-      paint.addColorStop(0.19, 'rgba(' + color + ', 0.30)');
-      paint.addColorStop(0.43, 'rgba(' + color + ', 0.71)');
-      paint.addColorStop(0.64, 'rgba(' + color + ', 0.65)');
-      paint.addColorStop(0.83, 'rgba(' + color + ', 0.28)');
+      paint.addColorStop(0.19, 'rgba(' + color + ', 0.39)');
+      paint.addColorStop(0.43, 'rgba(' + color + ', 0.81)');
+      paint.addColorStop(0.64, 'rgba(' + color + ', 0.75)');
+      paint.addColorStop(0.83, 'rgba(' + color + ', 0.35)');
       paint.addColorStop(1, 'transparent');
       return paint;
     });
