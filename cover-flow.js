@@ -5,7 +5,7 @@
   if (!context) return;
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const palette = ['#84f5eb', '#79b4ff', '#9cf0c6', '#d1f4ff'];
+  const palette = ['#84f5eb', '#79b4ff', '#9cf0c6', '#f2d07b', '#d1f4ff'];
   const repaintInterval = 1000 / 30;
   let particles = [];
   let width = 0;
@@ -52,13 +52,17 @@
     context.clearRect(0, 0, width, height);
     const energy = Math.abs(impulse);
     const scale = width < 600 ? 0.8 : 1;
+    const release = Math.max(0, Math.min(1, (progress - 0.89) / 0.11));
+    const pull = (0.12 * energy * (1 - release) - 0.11 * release) * scale;
+    const twist = drift * 0.13 * scale;
 
     for (const dot of particles) {
       const phase = elapsed * dot.speed + dot.phase;
       const motion = (3.2 + 17 * energy) * dot.depth * scale;
-      const sweep = drift * (9 + 19 * dot.depth) * scale;
-      const x = dot.x * width + Math.cos(phase) * motion + sweep * 0.42;
-      const y = dot.y * height + Math.sin(phase * 1.13) * motion - sweep;
+      const across = (dot.x - 0.5) * width;
+      const down = (dot.y - 0.5) * height;
+      const x = width * 0.5 + across * (1 - pull) - down * twist * dot.depth + Math.cos(phase) * motion;
+      const y = height * 0.5 + down * (1 - pull) + across * twist * dot.depth + Math.sin(phase * 1.13) * motion;
       context.beginPath();
       context.arc(x, y, dot.radius * (1 + 0.17 * energy), 0, 2 * Math.PI);
       context.fillStyle = dot.color;
