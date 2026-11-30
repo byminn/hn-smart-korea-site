@@ -210,3 +210,16 @@ footer{border-top:1px solid var(--line)}
 @media(max-width:680px){
  .home-page .chapter-heading h1{font-size:clamp(1.52rem,7vw,2.65rem)}
 }
+
+@media(min-width:1120px) and (prefers-reduced-motion:no-preference){
+ .home-page .cover-scroll-ready .cover-feature .chapter-heading h2{font-size:clamp(1.6rem,2.65vw,2.85rem)}
+ .home-page .cover-scroll-ready .chapter-detail p{font-size:1.0625rem}
+ .home-page .cover-scroll-ready [data-chapter="intro"] h1{font-size:clamp(2.1rem,3.35vw,3.45rem)}
+ .home-page .cover-scroll-ready [data-chapter="hinge"]{
+  width:min(100%,max(720px,52vw));
+  justify-content:flex-start;
+  padding-top:clamp(24px,6svh,72px);
+ }
+ .home-page .cover-scroll-ready [data-chapter="hinge"] .chapter-detail{max-width:100%}
+ html[lang="ko"] .home-page .cover-scroll-ready [data-chapter="hinge"] :is(h2,p){white-space:nowrap}
+}
