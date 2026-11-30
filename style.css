@@ -53,9 +53,9 @@ main section[tabindex="-1"]:focus-visible{outline:none}
  .company-history dl div::before{top:1.4em}
 }
 @media(prefers-reduced-motion:no-preference){
- .history-reveal > div:not(.history-entered){opacity:0}
- .history-entered{animation:history-enter .5s cubic-bezier(.22,.8,.3,1) var(--history-delay,0ms) both}
- @keyframes history-enter{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+ .scroll-reveal .scroll-reveal-item:not(.scroll-entered){opacity:0}
+ .scroll-entered{animation:scroll-enter .5s cubic-bezier(.22,.8,.3,1) var(--reveal-delay,0ms) both}
+ @keyframes scroll-enter{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 }
 .org-chart,.org-chart ul{list-style:none;padding:0}
 .org-chart{--org-line:#8da7a4;max-width:860px;text-align:center;margin:32px auto 0}

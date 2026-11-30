@@ -221,32 +221,43 @@ function renderLanguage(language) {
  if (find('#events')) renderEvents();
 }
 
-const historyList = find('#history-list');
-const historyDescriptions = [];
-if (historyList) {
+function revealOnScroll(container, items) {
+ if (!('IntersectionObserver' in window)) return;
  let nextReveal = 0;
- const observer = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+ const observer = new IntersectionObserver((entries) => {
   const now = performance.now();
   const visibleEntries = entries.filter((entry) => entry.isIntersecting)
    .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
   for (const {target} of visibleEntries) {
    const start = Math.max(now, nextReveal);
-   target.style.setProperty('--history-delay', (start - now) + 'ms');
-   target.classList.add('history-entered');
+   target.style.setProperty('--reveal-delay', (start - now) + 'ms');
+   target.classList.add('scroll-entered');
    nextReveal = start + 160;
    observer.unobserve(target);
   }
- }, {threshold: 0.25}) : null;
- if (observer) historyList.classList.add('history-reveal');
+ }, {threshold: 0.25});
+ container.classList.add('scroll-reveal');
+ for (const item of items) {
+  item.classList.add('scroll-reveal-item');
+  observer.observe(item);
+ }
+}
+
+const historyList = find('#history-list');
+const historyDescriptions = [];
+if (historyList) {
  for (const [date, ko] of milestones) {
   const item = node('div');
   const description = node('dd', ko);
   item.append(node('dt', date), description);
   historyList.append(item);
   historyDescriptions.push(description);
-  observer?.observe(item);
  }
+ revealOnScroll(historyList, historyList.children);
 }
+
+const orgChart = find('.org-chart');
+if (orgChart) revealOnScroll(orgChart, orgChart.querySelectorAll('strong, .org-teams > li'));
 
 const submenus = all('.nav-dropdown').map((container) => {
  const toggle = container.querySelector('.submenu-toggle');
