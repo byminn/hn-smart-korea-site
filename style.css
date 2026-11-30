@@ -91,3 +91,29 @@ footer{border-top:1px solid var(--line)}
 }
 @media(prefers-reduced-motion:reduce){.cover-scroll-hint{display:none}}
 @media(max-width:680px){.cover-scroll-hint{font-size:.75rem}}
+
+@media(prefers-reduced-motion:no-preference){
+ .cover-scroll-ready::after{height:clamp(620px,105svh,1050px)}
+ .cover-scroll-ready .hero.hero:has(.cover-stage) .hero-inner{position:relative;display:block;height:calc(100svh - var(--cover-header-height,78px));min-height:435px}
+ .cover-scroll-ready .hero-art{position:absolute;inset:0;display:block;height:auto;padding:0}
+ .cover-scroll-ready .cover-stage{position:absolute;top:50%;left:50%;width:min(100%,760px);height:59%;transform:translate(-50%,-50%)}
+ .cover-scroll-ready .cover-stage .ring{width:min(80%,41svh)}
+ .cover-scroll-ready .cover-stage .ring-small{width:min(67%,35svh)}
+ .cover-scroll-ready .cover-bar{position:absolute;inset:auto 0 10px}
+ .cover-scroll-ready .cover-chapter{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:clamp(12px,3svh,34px) 0 clamp(56px,8svh,84px);pointer-events:none;opacity:var(--chapter-opacity,1)}
+ .cover-scroll-ready .chapter-heading h1,.cover-scroll-ready .chapter-heading h2{font-size:clamp(1.75rem,4.4vw,4.2rem);margin:0;line-height:1.1}
+ .cover-scroll-ready .chapter-heading h1 br{display:none}
+ .cover-scroll-ready .chapter-heading .eyebrow{margin-bottom:7px}
+ .cover-scroll-ready .chapter-detail{max-width:62ch}
+ .cover-scroll-ready .chapter-detail p{margin:0;color:#e2edeb}
+ .cover-scroll-ready .chapter-detail .actions{justify-content:center;margin-top:9px}
+ .cover-scroll-ready .chapter-detail .actions>*{pointer-events:auto}
+}
+@media(max-width:680px) and (prefers-reduced-motion:no-preference){
+ .cover-scroll-ready .hero.hero:has(.cover-stage) .hero-inner{min-height:460px}
+ .cover-scroll-ready .cover-stage{height:44%}
+ .cover-scroll-ready .cover-chapter{padding-bottom:70px}
+ .cover-scroll-ready .chapter-detail p{font-size:.88rem;line-height:1.4}
+ .cover-scroll-ready .chapter-detail .actions{gap:6px}
+ .cover-scroll-ready .chapter-detail .button{padding:7px 11px;min-height:42px;font-size:.82rem}
+}
