@@ -262,7 +262,6 @@ main section[tabindex="-1"]:focus-visible{outline:none}
  .home-page .chapter-heading h1{font-size:calc(clamp(1.52rem,7vw,2.65rem) + 2pt)}
 }
 
-.hinge-description-break{display:none}
 @media(min-width:1120px) and (prefers-reduced-motion:no-preference){
  .home-page .cover-scroll-ready .cover-feature .chapter-heading h2{font-size:clamp(1.6rem,2.65vw,2.85rem)}
  .home-page .cover-scroll-ready .chapter-detail p{font-size:1.0625rem}
@@ -270,7 +269,6 @@ main section[tabindex="-1"]:focus-visible{outline:none}
  .home-page .cover-scroll-ready [data-chapter="hinge"]{width:clamp(380px,29vw,465px)}
  .home-page .cover-scroll-ready [data-chapter="hinge"] .chapter-detail{max-width:100%}
  html[lang="ko"] .home-page .cover-scroll-ready [data-chapter="hinge"] :is(h2,p){white-space:nowrap}
- .home-page .cover-scroll-ready .hinge-description-break{display:initial}
 }
 
 .home-page [data-chapter="intro"] .chapter-detail p{padding-block:clamp(6px,1.2svh,12px) clamp(8px,1.65svh,16px)}
