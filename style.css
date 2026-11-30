@@ -258,10 +258,12 @@ main section[tabindex="-1"]:focus-visible{outline:none}
 
 .intro-title-line,.intro-sentence{display:block}
 .intro-title-line{white-space:nowrap}
+@media(min-width:681px){
+ .intro-sentence{white-space:nowrap}
+}
 @media(min-width:1120px) and (prefers-reduced-motion:no-preference){
- .home-page .cover-scroll-ready [data-chapter="intro"]{margin-inline-start:-12px}
- .home-page .cover-scroll-ready [data-chapter="intro"] .chapter-detail p{
-  max-width:calc(min(100vw - 2 * var(--gutter), var(--page)) / 2 - 190px);
+ .home-page .cover-scroll-ready [data-chapter="intro"]{
+  margin-inline-start:calc(clamp(20px,3vw,42px) - max(var(--gutter),(100vw - var(--page)) / 2));
  }
 }
 @media(max-width:680px){
