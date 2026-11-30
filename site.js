@@ -1,0 +1,246 @@
+const find = (selector) => document.querySelector(selector);
+const all = (selector) => [...document.querySelectorAll(selector)];
+const asset = (file) => 'assets/' + file;
+const phrases = all('[data-en]').map((element) => [element, element.innerHTML, element.dataset.en]);
+const caseNames = ['Ilsan-ri, Yongin', 'Sinjeong-dong, Seoul', 'Gwancheong-ri, Ganghwa', 'Woljeon-dong, Gwangsan-gu', 'Pyeonghwa-dong, Jeonju', 'Pyeonghwa-dong, Jeonju (2)', 'Okam-ri, Hongseong'];
+const eventNames = ['World City Tech Expo', 'Jeonnam–Gwangju Future Industry Expo', 'MEGA-US EXPO 2026', 'Urban Safety Technology Expo', 'FIX 2025', 'Gwangju–Jeonnam Export Festival', 'Korea Safety Industry Expo', 'Vietnam TechnoPark Trade Mission', 'Export Boom-Up Korea Week', 'RISCON Tokyo', 'Korea Public Procurement Expo', 'Export Boom-Up Korea Week', 'Gwangju Startup Product Exhibition'];
+const eventDates = ['2026.10.14–16', '2026.09.02–05', '2026.08.27–29', '2026.10.14–16', '2025.10.22–25', '2025.09.16–17', '2025.09.17–19', '', '', '2025.10.01–03', '', '2024.10', ''];
+const installLabels = [
+ ['블록형 맨홀 · 설치 전','Block-type manhole · Before'],
+ ['블록형 맨홀 · 설치 후','Block-type manhole · After'],
+ ['콘크리트 칼라맨홀 · 설치 전','Concrete collar manhole · Before'],
+ ['콘크리트 칼라맨홀 · 설치 후','Concrete collar manhole · After'],
+ ['횡단보도 · 설치 전','Crosswalk · Before'],
+ ['횡단보도 · 설치 후','Crosswalk · After'],
+ ['설치 전경','Installation overview'],
+ ['도어 개폐','Door operation'],
+ ['차도 설치 실증','Road installation demonstration'],
+];
+const certNames = ['Gwangju performance verification', 'ISO 45001 occupational health and safety', 'ISO 9001 quality management', 'K-Mark · HN-648-HD, HN-595-H', 'K-Mark · HN-684', 'Venture business confirmation', 'Women-owned business confirmation', 'Priority procurement recommendation', 'Patent · Manhole safety cover', 'Patent · Odor control', 'Innovative product designation'];
+const milestones = [
+ ['2026.10','영암군수 표창','Yeongam County commendation'],
+ ['2026.09','뿌리산업 발전 유공 표창','Commendation for contributions to foundational industries'],
+ ['2025.12','ISO 45001 취득','ISO 45001 obtained'],
+ ['2025.06','혁신제품 지정 · 3자단가 계약 · 우수발명품 선정','Innovative product designation, procurement contract and invention recommendation'],
+ ['2025.05','벤처기업 확인','Venture business confirmation'],
+ ['2025.02','K-마크 성능 인증 (HN-648-HD, HN-595-H)','K-Mark certification (HN-648-HD, HN-595-H)'],
+ ['2024.10','K-마크 성능 인증 (HN-684)','K-Mark certification (HN-684)'],
+ ['2024.05','광주광역시 실증인증','Gwangju performance verification'],
+ ['2024.04','악취저감 관련 특허 등록','Odor-control patent registered'],
+ ['2024.02','여성기업 확인 · ISO 9001 취득','Women-owned business confirmation and ISO 9001'],
+ ['2023.08','맨홀용 안전커버 특허 등록','Manhole safety cover patent registered'],
+ ['2022.09','에이치엔스마트코리아 법인 설립','HN Smart Korea incorporated'],
+];
+const videoTitles = {
+ overview: ['제품 소개 영상','Product overview'],
+ rain: ['집중호우 현장 · 하남공단','Heavy rainfall · Hanam Industrial Complex'],
+ load: ['차량 하중 테스트','Vehicle load test'],
+};
+const productLabels = [
+ ['제품 닫힘과 열림','Safety cover closed and open'],
+ ['안전커버 정면','Safety cover, overhead view'],
+ ['도어 개방 모습','Cover with door open'],
+ ['맨홀 설치 모습','Cover installed inside a manhole'],
+ ['도어와 잠금장치','Cover and locking mechanism'],
+ ['경첩 일체형 도어','Hinged safety cover'],
+ ['안전커버 측면','Safety cover, angled view'],
+];
+const state = { language: 'ko', year: '2026', allCases: false, product: 5 };
+const t = (ko, en) => state.language === 'en' ? en : ko;
+const dialog = find('#viewer');
+const viewerBody = find('#viewer-body');
+const viewerControls = find('#viewer-controls');
+let gallery;
+
+function node(tag, label, className) {
+ const element = document.createElement(tag);
+ if (label) element.textContent = label;
+ if (className) element.className = className;
+ return element;
+}
+
+function picture(file, alt = '', lazy = false) {
+ const element = node('img');
+ element.src = asset(file);
+ element.alt = alt;
+ element.decoding = 'async';
+ if (lazy) element.loading = 'lazy';
+ return element;
+}
+
+function button(label, callback, className) {
+ const element = node('button', label, className);
+ element.type = 'button';
+ element.addEventListener('click', callback);
+ return element;
+}
+
+function showGallery(title, files, labels, index = 0) {
+ gallery = { files, labels, index };
+ find('#viewer-title').textContent = title;
+ viewerControls.replaceChildren();
+ if (files.length > 1) {
+  const previous = button(t('이전','Previous'), () => moveGallery(-1), 'button border');
+  const status = node('span');
+  status.setAttribute('aria-live', 'polite');
+  const next = button(t('다음','Next'), () => moveGallery(1), 'button border');
+  viewerControls.append(previous, status, next);
+ }
+ moveGallery(0);
+ dialog.showModal();
+}
+
+function moveGallery(step) {
+ const { files, labels, index } = gallery;
+ gallery.index = (index + step + files.length) % files.length;
+ const label = labels?.[gallery.index] || find('#viewer-title').textContent;
+ viewerBody.replaceChildren(picture(files[gallery.index], label));
+ const status = viewerControls.querySelector('span');
+ if (status) status.textContent = label + ' · ' + (gallery.index + 1) + ' / ' + files.length;
+}
+
+function showVideo(file) {
+ gallery = null;
+ find('#viewer-title').textContent = t(...videoTitles[file]);
+ viewerControls.replaceChildren();
+ const video = node('video');
+ video.src = asset(file + '.mp4');
+ video.poster = asset(file + '.jpg');
+ video.controls = true;
+ video.playsInline = true;
+ viewerBody.replaceChildren(video);
+ dialog.showModal();
+ video.play().catch(() => {});
+}
+
+function renderProduct() {
+ const labels = productLabels.map((label) => t(...label));
+ const main = find('#product-image');
+ main.replaceChildren(picture(assets.products[state.product], labels[state.product], true));
+ main.setAttribute('aria-label', t('제품 사진 확대','Enlarge product photo'));
+ main.onclick = () => showGallery(t('제품 사진','Product photos'), assets.products, labels, state.product);
+ const thumbs = find('#thumbs');
+ if (!thumbs.children.length) {
+  assets.products.forEach((file, index) => {
+   const item = button('', () => {
+    state.product = index;
+    renderProduct();
+   });
+   item.append(picture(file, '', true));
+   thumbs.append(item);
+  });
+ }
+ Array.from(thumbs.children).forEach((item, index) => {
+  item.setAttribute('aria-label', labels[index]);
+  item.setAttribute('aria-pressed', String(index === state.product));
+ });
+}
+
+function card(title, subheading, file, onOpen) {
+ const item = button('', onOpen, 'card');
+ const caption = node('span');
+ caption.append(node('strong', title), node('small', subheading));
+ item.append(picture(file, '', true), caption);
+ return item;
+}
+
+function renderCases() {
+ const labels = [t('현장 전경','Site overview'), t('설치 전','Before installation'), t('설치 후','After installation')];
+ const list = assets.cases.map((entry, index) => {
+  const title = t(entry.name, caseNames[index]);
+  const item = card(title, t('시공 전후 비교','Before and after'), entry.images[2],
+   () => showGallery(title, entry.images, labels, 2));
+  item.hidden = !state.allCases && index >= 3;
+  return item;
+ });
+ find('#cases').replaceChildren(...list);
+ const more = find('#more-cases');
+ more.setAttribute('aria-expanded', String(state.allCases));
+ more.setAttribute('aria-controls', 'cases');
+ more.textContent = state.allCases ? t('설치사례 접기','Show fewer installations') : t('설치사례 전체 보기','Show all installations');
+}
+
+function renderEvents() {
+ const years = [...new Set(assets.events.map((event) => event.year))];
+ const filters = find('#filters');
+ if (!filters.children.length) {
+  ['all', ...years].forEach((year) => {
+   const filter = button(year, () => {
+    state.year = year;
+    renderEvents();
+   }, 'button border');
+   filter.dataset.year = year;
+   filters.append(filter);
+  });
+ }
+ filters.firstElementChild.textContent = t('전체','All');
+ [...filters.children].forEach((filter) => filter.setAttribute('aria-pressed', String(filter.dataset.year === state.year)));
+ const cards = assets.events.flatMap((entry, index) => {
+  if (state.year !== 'all' && entry.year !== state.year) return [];
+  const title = t(entry.name, eventNames[index]);
+  return [card(title, (eventDates[index] || entry.year) + ' · ' + t('현장 사진','Event photos'), entry.images[0],
+   () => showGallery(title, entry.images))];
+ });
+ find('#events').replaceChildren(...cards);
+}
+
+function renderLanguage(language) {
+ state.language = language;
+ document.documentElement.lang = language;
+ document.title = t('HN스마트코리아 | 맨홀 추락방지 안전커버','HN Smart Korea | Manhole fall-prevention cover');
+ for (const [element, ko, en] of phrases) {
+  if (language === 'en') element.textContent = en;
+  else element.innerHTML = ko;
+ }
+ for (const button of all('[data-lang]')) button.setAttribute('aria-pressed', String(button.dataset.lang === language));
+ find('#close-viewer').setAttribute('aria-label', t('닫기','Close'));
+ find('#hero-product').alt = t('노란색 맨홀 추락방지 안전커버','Yellow manhole fall-prevention cover');
+ find('#certs').replaceChildren(...assets.certs.map((cert, index) => {
+  const link = node('a');
+  link.href = asset(cert.file);
+  link.target = '_blank';
+  link.rel = 'noopener';
+  link.append(document.createTextNode(t(cert.name, certNames[index])), node('span', 'PDF'));
+  return link;
+ }));
+ find('#history').replaceChildren(...milestones.map(([year, ko, en]) => {
+  const item = node('div');
+  item.append(node('dt', year), node('dd', t(ko, en)));
+  return item;
+ }));
+ renderProduct();
+ renderCases();
+ renderEvents();
+}
+
+function setMenu(open) {
+ find('#menu').setAttribute('aria-expanded', String(open));
+ find('#nav').classList.toggle('open', open);
+}
+
+all('[data-lang]').forEach((control) => control.addEventListener('click', () => renderLanguage(control.dataset.lang)));
+all('[data-video]').forEach((control) => control.addEventListener('click', () => showVideo(control.dataset.video)));
+find('#more-cases').addEventListener('click', () => {
+ state.allCases = !state.allCases;
+ renderCases();
+});
+find('#install-detail').addEventListener('click', () => {
+ const files = installLabels.map((_, index) => 'install-detail-' + (index + 1) + '.webp');
+ showGallery(t('설치 유형별 사진','Installation types'), files, installLabels.map((label) => t(...label)));
+});
+find('#menu').addEventListener('click', () => setMenu(find('#menu').getAttribute('aria-expanded') !== 'true'));
+all('#nav a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
+find('#close-viewer').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', (event) => {
+ if (event.target === dialog) dialog.close();
+});
+dialog.addEventListener('close', () => {
+ viewerBody.replaceChildren();
+ gallery = null;
+});
+dialog.addEventListener('keydown', (event) => {
+ if (!gallery || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+ event.preventDefault();
+ moveGallery(event.key === 'ArrowLeft' ? -1 : 1);
+});
+renderLanguage('ko');
