@@ -41,6 +41,7 @@ footer{border-top:1px solid var(--line)}
 .submenu{position:absolute;top:100%;left:-12px;min-width:185px;margin:0;padding:6px;list-style:none;background:white;border:1px solid var(--line);border-radius:7px;box-shadow:0 10px 26px #14262820}
 .header .submenu a{display:block;padding:11px 12px;border-radius:4px}
 .header .submenu a:hover,.header .submenu a:focus-visible{background:var(--soft);color:var(--ink)}
+main section[tabindex="-1"]:focus-visible{outline:none}
 #overview p:not(.eyebrow){max-width:65ch;margin:16px 0 0}
 .company-history dl{margin:24px 0 0;max-width:780px}
 .company-history dl div{display:grid;grid-template-columns:75px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
