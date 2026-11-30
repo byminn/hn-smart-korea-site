@@ -53,8 +53,9 @@ main section[tabindex="-1"]:focus-visible{outline:none}
  .company-history dl div::before{top:1.4em}
 }
 @media(prefers-reduced-motion:no-preference){
- .history-entered{animation:history-enter .55s cubic-bezier(.22,.8,.3,1) both}
- @keyframes history-enter{from{opacity:.25;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+ .history-reveal > div:not(.history-entered){opacity:0}
+ .history-entered{animation:history-enter .5s cubic-bezier(.22,.8,.3,1) var(--history-delay,0ms) both}
+ @keyframes history-enter{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 }
 .org-chart,.org-chart ul{list-style:none;padding:0}
 .org-chart{max-width:715px;text-align:center;margin:26px 0 0}

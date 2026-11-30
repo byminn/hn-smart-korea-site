@@ -224,13 +224,20 @@ function renderLanguage(language) {
 const historyList = find('#history-list');
 const historyDescriptions = [];
 if (historyList) {
+ let nextReveal = 0;
  const observer = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
-  for (const entry of entries) {
-   if (!entry.isIntersecting) continue;
-   entry.target.classList.add('history-entered');
-   observer.unobserve(entry.target);
+  const now = performance.now();
+  const visibleEntries = entries.filter((entry) => entry.isIntersecting)
+   .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+  for (const {target} of visibleEntries) {
+   const start = Math.max(now, nextReveal);
+   target.style.setProperty('--history-delay', (start - now) + 'ms');
+   target.classList.add('history-entered');
+   nextReveal = start + 160;
+   observer.unobserve(target);
   }
  }, {threshold: 0.25}) : null;
+ if (observer) historyList.classList.add('history-reveal');
  for (const [date, ko] of milestones) {
   const item = node('div');
   const description = node('dd', ko);
