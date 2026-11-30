@@ -212,14 +212,33 @@ function renderLanguage(language) {
   link.append(document.createTextNode(t(cert.name, certNames[index])), node('span', 'PDF'));
   return link;
  }));
- find('#history-list')?.replaceChildren(...milestones.map(([year, ko, en]) => {
-  const item = node('div');
-  item.append(node('dt', year), node('dd', t(ko, en)));
-  return item;
- }));
+ historyDescriptions.forEach((description, index) => {
+  const [, ko, en] = milestones[index];
+  description.textContent = t(ko, en);
+ });
  if (find('#product-image')) renderProduct();
  if (find('#cases')) renderCases();
  if (find('#events')) renderEvents();
+}
+
+const historyList = find('#history-list');
+const historyDescriptions = [];
+if (historyList) {
+ const observer = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+   if (!entry.isIntersecting) continue;
+   entry.target.classList.add('history-entered');
+   observer.unobserve(entry.target);
+  }
+ }, {threshold: 0.25}) : null;
+ for (const [date, ko] of milestones) {
+  const item = node('div');
+  const description = node('dd', ko);
+  item.append(node('dt', date), description);
+  historyList.append(item);
+  historyDescriptions.push(description);
+  observer?.observe(item);
+ }
 }
 
 const submenus = all('.nav-dropdown').map((container) => {
