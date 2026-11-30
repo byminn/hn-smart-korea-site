@@ -286,3 +286,18 @@ dialog.addEventListener('keydown', (event) => {
 let savedLanguage;
 try { savedLanguage = localStorage.getItem('hn-language'); } catch {}
 renderLanguage(savedLanguage === 'en' ? 'en' : 'ko');
+
+const homeHeader = document.querySelector('.home-page .header');
+if (homeHeader) {
+ const lightSection = find('.proof');
+ const updateHeaderTheme = () => {
+  homeHeader.classList.toggle('header-light', lightSection.getBoundingClientRect().top <= homeHeader.offsetHeight);
+ };
+ new ResizeObserver(() => {
+  document.body.style.setProperty('--home-header-height', homeHeader.offsetHeight + 'px');
+  updateHeaderTheme();
+ }).observe(homeHeader);
+ window.addEventListener('scroll', updateHeaderTheme, { passive: true });
+ window.addEventListener('pageshow', updateHeaderTheme);
+ updateHeaderTheme();
+}
