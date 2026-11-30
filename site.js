@@ -198,6 +198,7 @@ function renderLanguage(language) {
   else element.innerHTML = ko;
  }
  for (const button of all('[data-lang]')) button.setAttribute('aria-pressed', String(button.dataset.lang === language));
+ find('#company-toggle').setAttribute('aria-label', t('회사소개 하위 메뉴','Company submenu'));
  find('#close-viewer').setAttribute('aria-label', t('닫기','Close'));
  const hero = find('#hero-product');
  if (hero) hero.alt = t('노란색 맨홀 추락방지 안전커버','Yellow manhole fall-prevention cover');
@@ -209,7 +210,7 @@ function renderLanguage(language) {
   link.append(document.createTextNode(t(cert.name, certNames[index])), node('span', 'PDF'));
   return link;
  }));
- find('#history')?.replaceChildren(...milestones.map(([year, ko, en]) => {
+ find('#history-list')?.replaceChildren(...milestones.map(([year, ko, en]) => {
   const item = node('div');
   item.append(node('dt', year), node('dd', t(ko, en)));
   return item;
@@ -219,9 +220,19 @@ function renderLanguage(language) {
  if (find('#events')) renderEvents();
 }
 
+const companyNav = find('#company-nav');
+const companyToggle = find('#company-toggle');
+const companySubmenu = find('#company-submenu');
+
+function setCompanyMenu(open) {
+ companyToggle.setAttribute('aria-expanded', String(open));
+ companySubmenu.hidden = !open;
+}
+
 function setMenu(open) {
  find('#menu').setAttribute('aria-expanded', String(open));
  find('#nav').classList.toggle('open', open);
+ if (!open) setCompanyMenu(false);
 }
 
 all('[data-lang]').forEach((control) => control.addEventListener('click', () => {
@@ -239,6 +250,25 @@ find('#install-detail')?.addEventListener('click', () => {
  showGallery(t('설치 유형별 사진','Installation types'), files, installLabels.map((label) => t(...label)));
 });
 find('#menu').addEventListener('click', () => setMenu(find('#menu').getAttribute('aria-expanded') !== 'true'));
+companyNav.addEventListener('pointerenter', (event) => {
+ if (event.pointerType === 'mouse' && matchMedia('(min-width: 1021px)').matches) setCompanyMenu(true);
+});
+companyNav.addEventListener('pointerleave', (event) => {
+ if (event.pointerType === 'mouse' && !companySubmenu.contains(document.activeElement)) setCompanyMenu(false);
+});
+companyToggle.addEventListener('click', () => setCompanyMenu(companySubmenu.hidden));
+companyNav.addEventListener('focusout', (event) => {
+ if (!companyNav.contains(event.relatedTarget)) setCompanyMenu(false);
+});
+companyNav.addEventListener('keydown', (event) => {
+ if (event.key !== 'Escape' || companySubmenu.hidden) return;
+ event.preventDefault();
+ companyToggle.focus();
+ setCompanyMenu(false);
+});
+document.addEventListener('pointerdown', (event) => {
+ if (!companyNav.contains(event.target)) setCompanyMenu(false);
+});
 all('#nav a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
 find('#close-viewer').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', (event) => {
