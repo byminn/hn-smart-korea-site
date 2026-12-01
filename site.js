@@ -6,6 +6,21 @@ const imageLabels = all('[data-alt-en]').map(image => [image, image.alt, image.d
 const caseNames = ['Ilsan-ri, Yongin', 'Sinjeong-dong, Seoul', 'Gwancheong-ri, Ganghwa', 'Woljeon-dong, Gwangsan-gu', 'Pyeonghwa-dong, Jeonju', 'Pyeonghwa-dong, Jeonju (2)', 'Okam-ri, Hongseong'];
 const eventNames = ['World City Tech Expo', 'Jeonnam–Gwangju Future Industry Expo', 'MEGA-US EXPO 2026', 'Urban Safety Technology Expo', 'FIX 2025', 'Gwangju–Jeonnam Export Festival', 'Korea Safety Industry Expo', 'Vietnam TechnoPark Trade Mission', 'Export Boom-Up Korea Week', 'RISCON Tokyo', 'Korea Public Procurement Expo', 'Export Boom-Up Korea Week', 'Gwangju Startup Product Exhibition'];
 const eventDates = ['2026.10.14–16', '2026.09.02–05', '2026.08.27–29', '2026.10.14–16', '2025.10.22–25', '2025.09.16–17', '2025.09.17–19', '', '', '2025.10.01–03', '', '2024.10', ''];
+const eventDetails = [
+ ['도시 인프라의 안전을 위한 맨홀 추락방지 안전커버를 전시했습니다.', 'We exhibited our manhole fall-prevention cover for urban infrastructure.'],
+ ['전시 부스에서 맨홀 안전커버의 구조와 현장 적용 사례를 소개했습니다.', 'Our booth featured the safety cover design and examples of field installations.'],
+ ['맨홀 추락방지 안전커버를 해외 참관객에게 소개했습니다.', 'We introduced the manhole fall-prevention cover to international visitors.'],
+ ['도시 안전 분야 전시에서 맨홀 추락방지 제품을 선보였습니다.', 'We presented our manhole fall-prevention product at the urban safety exhibition.'],
+ ['기술 전시 현장에서 에이치엔스마트코리아의 안전커버를 소개했습니다.', 'We presented HN Smart Korea’s safety cover at the technology exhibition.'],
+ ['광주·전남 기업이 참여한 수출 행사에서 안전커버를 소개했습니다.', 'We presented the safety cover at an export event for companies from Gwangju and Jeonnam.'],
+ ['재난안전 산업 전시에서 맨홀 추락방지 기술을 소개했습니다.', 'We presented our manhole fall-prevention technology at the disaster safety exhibition.'],
+ ['시장개척단 활동을 통해 베트남에 맨홀 안전커버를 소개했습니다.', 'We introduced the manhole safety cover through a trade mission to Vietnam.', '베트남', 'Vietnam'],
+ ['수출 행사에서 해외 시장에 맨홀 안전커버를 소개했습니다.', 'We introduced the manhole safety cover to overseas markets at the export event.'],
+ ['도쿄의 재난안전 전시회에서 맨홀 추락방지 안전커버를 선보였습니다.', 'We exhibited the manhole fall-prevention cover at the disaster safety trade show in Tokyo.', '일본 도쿄', 'Tokyo, Japan'],
+ ['공공조달 전시에서 맨홀 안전커버와 현장 적용 사례를 소개했습니다.', 'We presented the safety cover and field installations at the public procurement expo.'],
+ ['수출 붐업코리아 행사에서 맨홀 추락방지 안전커버를 소개했습니다.', 'We introduced the manhole fall-prevention cover at Export Boom-Up Korea Week.'],
+ ['광주광역시 창업기업 우수제품 전시에서 맨홀 안전커버를 선보였습니다.', 'We showcased the manhole safety cover at the Gwangju startup product exhibition.'],
+];
 const installLabels = [
  ['블록형 맨홀 · 설치 전','Block-type manhole · Before'],
  ['블록형 맨홀 · 설치 후','Block-type manhole · After'],
@@ -185,8 +200,14 @@ function renderEvents() {
  const cards = assets.events.flatMap((entry, index) => {
   if (state.year !== 'all' && entry.year !== state.year) return [];
   const title = t(entry.name, eventNames[index]);
-  return [card(title, (eventDates[index] || entry.year) + ' · ' + t('현장 사진','Event photos'), entry.images[0],
-   () => showGallery(title, entry.images))];
+  const [ko, en, placeKo, placeEn] = eventDetails[index];
+  const item = button('', () => showGallery(title, entry.images), 'card event-card');
+  const caption = node('span');
+  caption.append(node('small', eventDates[index] || entry.year), node('strong', title),
+   node('span', t(ko, en), 'event-description'));
+  if (placeKo) caption.append(node('span', t(placeKo, placeEn), 'event-location'));
+  item.append(picture(entry.images[0], '', true), caption);
+  return [item];
  });
  find('#events').replaceChildren(...cards);
 }
