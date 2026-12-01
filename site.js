@@ -220,6 +220,9 @@ function renderCases() {
  }) : installLabels.map((label, index) => [
   'install-detail-' + (index + 1) + '.webp', t(...label), t(regionKo, regionEn),
  ]);
+ const summary = find('#installation-selection');
+ if (summary) summary.textContent = t(regionKo, regionEn) + ' · ' + t(
+  '사진 ' + photos.length + '장', photos.length + ' photos');
  const index = state.installation;
  const [file, title, label] = photos[index];
  slide.replaceChildren(card(title, label, file, () => showGallery(

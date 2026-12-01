@@ -400,8 +400,13 @@ html[lang="en"] #cover-hero [data-chapter="intro"] h1{font-weight:700}
 .installation-layout .installation-carousel{width:100%;min-width:0}
 .installation-map-panel{padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--white);text-align:center}
 .installation-map-panel h3{margin:0 0 8px}
-.installation-map{position:relative;width:min(100%,330px);margin-inline:auto}
+.installation-map{position:relative;width:min(100%,330px);margin-inline:auto;border-radius:6px;background:#f2f7f5}
 .installation-map img{width:100%;height:auto}
 .installation-pin{position:absolute;transform:translate(-50%,-50%);min-height:44px;min-width:44px;padding:4px 7px;border:1px solid #819391;border-radius:999px;background:var(--white);font-size:.75rem;font-weight:700;line-height:1.15}
 .installation-pin[aria-pressed=true]{z-index:1;background:var(--yellow);border-color:var(--ink)}
 @media(max-width:760px){.installation-layout{grid-template-columns:minmax(0,1fr)}}
+
+.installation-selection{margin:0 0 10px;color:var(--muted);font-size:.9rem;font-weight:650}
+.installation-pin{box-shadow:0 2px 5px #14262824}
+.installation-pin:hover{border-color:var(--dark);background:var(--soft)}
+.installation-pin[aria-pressed=true]:hover{background:var(--yellow)}

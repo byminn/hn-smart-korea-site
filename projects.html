@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="HN스마트코리아 설치사례 안내">
 <title data-en="Installations | HN Smart Korea">설치사례 | HN스마트코리아</title>
-<link rel="stylesheet" href="style.css?v=installation-map">
+<link rel="stylesheet" href="style.css?v=installation-map-detail">
 <script defer src="data.js"></script>
-<script defer src="site.js?v=installation-map"></script>
+<script defer src="site.js?v=installation-map-detail"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main" data-en="Skip to content">본문으로 건너뛰기</a>
@@ -51,7 +51,7 @@
 <div class="installation-map-panel">
 <h3 data-en="Installation map">설치 지역 지도</h3>
 <div class="installation-map">
-<img src="assets/installation-korea-map.svg" width="360" height="515" alt="">
+<img src="assets/installation-korea-map.svg?v=detail" width="360" height="515" alt="">
 <div id="installation-markers" role="group" aria-label="설치 지역 지도" data-label-en="Installation map"></div>
 </div>
 </div>
@@ -60,6 +60,7 @@
 <label for="installation-region" data-en="Installation region">설치 지역</label>
 <select id="installation-region"></select>
 </div>
+<p id="installation-selection" class="installation-selection"></p>
 <div id="installation-slide"></div>
 <div class="installation-controls">
 <button id="installation-prev" class="button border" type="button" data-en="Previous photo">이전 사진</button>
