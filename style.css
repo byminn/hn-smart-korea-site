@@ -371,6 +371,7 @@ html[lang="en"] #cover-hero [data-chapter="intro"] h1{font-weight:700}
 #news .exhibition-heading{grid-template-columns:minmax(0,1fr);gap:12px}
 #news .exhibition-heading>p{max-width:65ch}
 :is(#events,#cases) .card{display:flex;flex-direction:column;background:var(--card-gray)}
+#events .card{background:var(--soft)}
 :is(#events,#cases){gap:clamp(14px,3vw,36px)}
 :is(#events,#cases) .card img{aspect-ratio:4 / 3}
 :is(#events,#cases) .card small{font-size:.78rem;font-weight:550}
