@@ -217,7 +217,7 @@ function renderLanguage(language) {
    image.alt = '';
    image.loading = 'lazy';
    image.decoding = 'async';
-   link.append(image, node('strong', t(cert.name, certNames[index])), node('span', 'PDF'));
+   link.append(image, document.createTextNode(t(cert.name, certNames[index])));
    return [link];
   });
   grid.replaceChildren(...cards);
