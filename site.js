@@ -238,7 +238,7 @@ function renderLanguage(language) {
    image.alt = '';
    image.loading = 'lazy';
    image.decoding = 'async';
-   link.append(image, node('span', t(cert.name, certNames[index])));
+   link.append(image, document.createTextNode(t(cert.name, certNames[index])));
    return [link];
   });
   grid.replaceChildren(...cards);
@@ -371,20 +371,19 @@ function revealPageContent() {
 
  const media = `
   main .company-story > :is(.product-card, figure),
-  main .safety-topic-image, main .feature-closeup, main .application-cards article > img,
-  main .cards .card > img, main .cert-grid a > img, main .installation-media .media-button > img
+  main .safety-topic-image, main .feature-closeup, main .application-cards article,
+  main #events .card, main .installation-case, main .cert-grid a, main .installation-media .media-button
  `;
  const copy = `
-  main .subpage-heading h1, main .company-story > div:not(.safety-topic-image, .product-card),
+  main .company-story > div:not(.safety-topic-image, .product-card),
   main .proof-grid > div, main .section-head > *, main .safety-topic-content,
   main .company-history > h2, main #organization-title,
   main .feature-category > h2, main .features article > div:not(.feature-closeup),
-  main .application-image-note, main .application-cards article > div,
+  main .application-image-note,
   main .installation-heading:not(.company-story .installation-heading),
   main .work-management-steps > li, main #work-management > p,
   main .credential-intro, main .credential-detail > :is(h2, dl),
-  main .cert-grid a > span, main .cards .card > span, main #filters,
-  main .installation-media .media-label, main .installation-download,
+  main #filters, main .installation-download,
   main #contact address
  `;
 
@@ -403,9 +402,7 @@ function revealPageContent() {
  const cardChanges = new MutationObserver((records) => {
   for (const {target, removedNodes} of records) {
    for (const oldCard of removedNodes) {
-    if (oldCard instanceof Element) {
-     for (const item of oldCard.querySelectorAll('.section-reveal-pending')) observer.unobserve(item);
-    }
+    if (oldCard instanceof Element) observer.unobserve(oldCard);
    }
    observeContent(target);
   }
