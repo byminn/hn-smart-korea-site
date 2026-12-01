@@ -546,3 +546,11 @@ footer:has(.footer-information){background:var(--soft);color:var(--ink)}
   .home-page #cover-hero [data-chapter="intro"] h1,
   .subpage > .subpage-heading h1{font-size:2.05rem}
 }
+
+@media(max-width:680px){
+  main > section + .section{padding-block-start:78px}
+  .subpage > section + .section{padding-block-start:64px}
+  .subpage > section + #projects{padding-block-start:56px}
+  .credential-detail{margin-top:64px}
+  .feature-categories{row-gap:48px}
+}
