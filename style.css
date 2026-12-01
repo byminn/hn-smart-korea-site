@@ -390,4 +390,6 @@ html[lang="en"] #cover-hero [data-chapter="intro"] h1{font-weight:700}
 .product-model-stage{height:clamp(280px,35vw,455px);cursor:grab;touch-action:pan-y;border-radius:6px}
 .product-model-stage.is-dragging{cursor:grabbing}
 .product-model-stage canvas{display:block;width:100%;height:100%}
+.product-model-stage:focus-visible{outline:none}
+.product-model-stage:focus-visible + #product-model-instructions{text-decoration:underline;text-underline-offset:4px}
 #product #product-model-instructions{margin:8px auto 2px;text-align:center;font-size:.875rem}
