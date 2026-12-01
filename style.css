@@ -421,7 +421,7 @@ html[lang="en"] #cover-hero [data-chapter="intro"] h1{font-weight:700}
 
 #projects,.installation-media{padding-block:clamp(40px,6vw,78px)}
 .installation-heading{display:grid;gap:8px;margin-bottom:clamp(20px,3vw,32px)}
-.installation-heading h2{margin:0;font-size:clamp(1.5rem,2.6vw,2.125rem);line-height:1.25}
+:is(.installation-heading,.exhibition-heading) h2{margin:0;font-size:clamp(1.5rem,2.6vw,2.125rem);line-height:1.25}
 .installation-heading p{margin:0;color:var(--muted);line-height:1.6}
 #cases{gap:clamp(16px,2.4vw,28px)}
 #cases .card>span{grid-template-rows:auto auto;align-content:start;gap:5px}
