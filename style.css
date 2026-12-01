@@ -384,5 +384,8 @@ main section[tabindex="-1"]:focus-visible{outline:none}
 .event-description,.event-location{color:var(--muted);font-size:.9rem;line-height:1.55}
 .event-location{padding-top:6px;border-top:1px solid var(--line)}
 @media(max-width:520px){#events{grid-template-columns:minmax(0,1fr)}}
-#news .filters button{min-height:38px;padding-block:4px;font-weight:550}
+#news .filters{justify-content:center;gap:0;border-bottom:1px solid var(--line);margin:0 0 24px}
+#news .filters button{min-height:40px;min-width:0;padding:7px clamp(10px,2.2vw,26px);border:0;border-bottom:2px solid transparent;border-radius:0;background:var(--white);font-weight:550}
+#news .filters button:hover{background:var(--soft)}
+#news .filters button[aria-pressed=true]{background:var(--soft);border-bottom-color:var(--dark);color:var(--ink)}
 @media(pointer:coarse){#news .filters button{min-height:44px}}
