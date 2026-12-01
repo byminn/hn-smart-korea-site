@@ -255,6 +255,7 @@ main section[tabindex="-1"]:focus-visible{outline:none}
 
 .intro-title-line,.intro-sentence{display:block}
 .intro-title-line{white-space:nowrap}
+html[lang="en"] #cover-hero [data-chapter="intro"] h1{font-weight:700}
 @media(max-width:680px){
  .home-page .chapter-heading h1{font-size:calc(clamp(1.52rem,7vw,2.65rem) + 2pt)}
 }
