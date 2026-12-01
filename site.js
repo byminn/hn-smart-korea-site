@@ -67,7 +67,7 @@ if (find('#home') && legacyPages.includes(oldSection)) {
  location.replace(oldSection + '.html' + location.search);
 }
 
-const state = { language: 'ko', year: '2026', allCases: false, product: 5 };
+const state = { language: 'ko', year: '2026', product: 5 };
 const t = (ko, en) => state.language === 'en' ? en : ko;
 const dialog = find('#viewer');
 const viewerBody = find('#viewer-body');
@@ -161,25 +161,27 @@ function renderProduct() {
 function card(title, subheading, file, onOpen, ...details) {
  const item = button('', onOpen, 'card');
  const caption = node('span');
- caption.append(node('small', subheading), node('strong', title), ...details);
+ if (subheading) caption.append(node('small', subheading));
+ caption.append(node('strong', title), ...details);
  item.append(picture(file, '', true), caption);
  return item;
 }
 
 function renderCases() {
  const labels = [t('현장 전경','Site overview'), t('설치 전','Before installation'), t('설치 후','After installation')];
- const list = assets.cases.map((entry, index) => {
+ const list = assets.cases.flatMap((entry, index) => {
   const title = t(entry.name, caseNames[index]);
-  const item = card(title, t('시공 전후 비교','Before and after'), entry.images[2],
-   () => showGallery(title, entry.images, labels, 2));
-  item.hidden = !state.allCases && index >= 3;
-  return item;
+  return entry.images.map((file, photoIndex) => card(title, labels[photoIndex], file,
+   () => showGallery(title, entry.images, labels, photoIndex)));
  });
  find('#cases').replaceChildren(...list);
- const more = find('#more-cases');
- more.setAttribute('aria-expanded', String(state.allCases));
- more.setAttribute('aria-controls', 'cases');
- more.textContent = state.allCases ? t('설치사례 접기','Show fewer installations') : t('설치사례 전체 보기','Show all installations');
+ const types = find('#installation-photos');
+ if (types) {
+  const files = installLabels.map((_, index) => 'install-detail-' + (index + 1) + '.webp');
+  const titles = installLabels.map((label) => t(...label));
+  types.replaceChildren(...files.map((file, index) => card(titles[index], '', file,
+   () => showGallery(t('설치 유형별 사진','Installation types'), files, titles, index))));
+ }
 }
 
 function renderEvents() {
@@ -310,14 +312,6 @@ all('[data-lang]').forEach((control) => control.addEventListener('click', () => 
  try { localStorage.setItem('hn-language', language); } catch {}
 }));
 all('[data-video]').forEach((control) => control.addEventListener('click', () => showVideo(control.dataset.video)));
-find('#more-cases')?.addEventListener('click', () => {
- state.allCases = !state.allCases;
- renderCases();
-});
-find('#install-detail')?.addEventListener('click', () => {
- const files = installLabels.map((_, index) => 'install-detail-' + (index + 1) + '.webp');
- showGallery(t('설치 유형별 사진','Installation types'), files, installLabels.map((label) => t(...label)));
-});
 find('#menu').addEventListener('click', () => setMenu(find('#menu').getAttribute('aria-expanded') !== 'true'));
 const desktopSubmenuHover = matchMedia('(min-width: 1021px)');
 for (const menu of submenus) {
