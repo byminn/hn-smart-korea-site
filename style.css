@@ -393,3 +393,10 @@ html[lang="en"] #cover-hero [data-chapter="intro"] h1{font-weight:700}
 .product-model-stage:focus-visible{outline:none}
 .product-model-stage:focus-visible + #product-model-instructions{text-decoration:underline;text-underline-offset:4px}
 #product #product-model-instructions{margin:8px auto 2px;text-align:center;font-size:.875rem}
+
+.product-model-controls{display:none}
+@media(max-width:760px),(pointer:coarse){
+ #product .product-model-stage:not(:focus-visible) + #product-model-instructions{display:none}
+ .product-model-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+ .product-model-controls .button{min-height:44px;padding:8px 10px;font-size:.85rem}
+}
