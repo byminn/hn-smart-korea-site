@@ -374,6 +374,10 @@ main section[tabindex="-1"]:focus-visible{outline:none}
 @media(max-width:960px){.credential-showcase .cert-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.credential-showcase .cert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-#events .card{background:var(--card-gray)}
+#news .exhibition-heading{grid-template-columns:minmax(0,1fr);gap:12px}
+#news .exhibition-heading>p{max-width:65ch}
+#events .card{display:flex;flex-direction:column;background:var(--card-gray)}
+#events .card>span{flex:1;width:100%;grid-template-rows:1fr auto}
+@media(max-width:520px){#events{grid-template-columns:minmax(0,1fr)}}
 #news .filters button{min-height:38px;padding-block:4px;font-weight:550}
 @media(pointer:coarse){#news .filters button{min-height:44px}}
