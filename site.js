@@ -238,7 +238,7 @@ function renderLanguage(language) {
    image.alt = '';
    image.loading = 'lazy';
    image.decoding = 'async';
-   link.append(image, document.createTextNode(t(cert.name, certNames[index])));
+   link.append(image, node('span', t(cert.name, certNames[index])));
    return [link];
   });
   grid.replaceChildren(...cards);
@@ -356,6 +356,66 @@ dialog.addEventListener('keydown', (event) => {
 let savedLanguage;
 try { savedLanguage = localStorage.getItem('hn-language'); } catch {}
 renderLanguage(savedLanguage === 'en' ? 'en' : 'ko');
+
+function revealPageContent() {
+ if (!('IntersectionObserver' in window)) return;
+
+ const observer = new IntersectionObserver((entries) => {
+  for (const {target, isIntersecting} of entries) {
+   if (!isIntersecting) continue;
+   target.classList.remove('section-reveal-pending');
+   target.classList.add('section-reveal-entered');
+   observer.unobserve(target);
+  }
+ });
+
+ const media = `
+  main .company-story > :is(.product-card, figure),
+  main .safety-topic-image, main .feature-closeup, main .application-cards article > img,
+  main .cards .card > img, main .cert-grid a > img, main .installation-media .media-button > img
+ `;
+ const copy = `
+  main .subpage-heading h1, main .company-story > div:not(.safety-topic-image, .product-card),
+  main .proof-grid > div, main .section-head > *, main .safety-topic-content,
+  main .company-history > h2, main #organization-title,
+  main .feature-category > h2, main .features article > div:not(.feature-closeup),
+  main .application-image-note, main .application-cards article > div,
+  main .installation-heading:not(.company-story .installation-heading),
+  main .work-management-steps > li, main #work-management > p,
+  main .credential-intro, main .credential-detail > :is(h2, dl),
+  main .cert-grid a > span, main .cards .card > span, main #filters,
+  main .installation-media .media-label, main .installation-download,
+  main #contact address
+ `;
+
+ function observeContent(root) {
+  for (const item of root.querySelectorAll(media)) {
+   item.classList.add('section-reveal-pending');
+   observer.observe(item);
+  }
+  for (const item of root.querySelectorAll(copy)) {
+   item.classList.add('section-reveal-pending','section-reveal-copy');
+   observer.observe(item);
+  }
+ }
+
+ observeContent(document);
+ const cardChanges = new MutationObserver((records) => {
+  for (const {target, removedNodes} of records) {
+   for (const oldCard of removedNodes) {
+    if (oldCard instanceof Element) {
+     for (const item of oldCard.querySelectorAll('.section-reveal-pending')) observer.unobserve(item);
+    }
+   }
+   observeContent(target);
+  }
+ });
+ for (const grid of all('main #cases, main #events, main .cert-grid')) {
+  cardChanges.observe(grid, {childList:true});
+ }
+}
+
+revealPageContent();
 
 const homeHeader = document.querySelector('.home-page .header');
 if (homeHeader) {
