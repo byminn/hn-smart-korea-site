@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="HN스마트코리아 제품소개 안내">
 <title data-en="Products | HN Smart Korea">제품소개 | HN스마트코리아</title>
-<link rel="stylesheet" href="style.css?v=product-direction-pad-small">
+<link rel="stylesheet" href="style.css?v=product-joystick">
 <script defer src="data.js"></script>
 <script defer src="site.js?v=installation-submenu"></script>
 <script>
@@ -18,7 +18,7 @@
   const productSectionPage = productSectionPages[location.hash];
   if (productSectionPage) location.replace(productSectionPage);
 </script>
-<script defer src="cover-scene.min.js?v=product-four-arrows"></script>
+<script defer src="cover-scene.min.js?v=product-joystick"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main" data-en="Skip to content">본문으로 건너뛰기</a>
@@ -62,13 +62,11 @@
 <div class="product-model-stage" tabindex="0" role="group" aria-label="HN-684 3D" aria-describedby="product-model-instructions"></div>
 <p id="product-model-instructions" data-en="Drag or use the arrow keys to rotate. Double-click or press Enter to open and close the lid.">드래그나 방향키로 돌려보세요. 더블클릭하거나 Enter를 누르면 뚜껑이 열리고 닫힙니다.</p>
 <div class="product-model-controls">
-<div class="product-model-pad">
-<button class="product-model-arrow" type="button" data-model-turn="left"><span aria-hidden="true">←</span><span class="product-model-label" data-en="Rotate left">왼쪽으로 회전</span></button>
-<button class="product-model-arrow" type="button" data-model-turn="right"><span aria-hidden="true">→</span><span class="product-model-label" data-en="Rotate right">오른쪽으로 회전</span></button>
-<button class="product-model-arrow" type="button" data-model-turn="up"><span aria-hidden="true">↑</span><span class="product-model-label" data-en="Tilt up">위쪽으로 회전</span></button>
-<button class="product-model-arrow" type="button" data-model-turn="down"><span aria-hidden="true">↓</span><span class="product-model-label" data-en="Tilt down">아래쪽으로 회전</span></button>
+<div class="product-model-joystick" tabindex="0" role="group" aria-labelledby="product-joystick-label" aria-describedby="product-touch-instructions">
+<span class="product-joystick-knob" aria-hidden="true"></span>
+<span id="product-joystick-label" class="product-model-label" data-en="Model rotation joystick">모델 회전 조이스틱</span>
 </div>
-<p data-en="Double-tap the model to open or close the lid.">모델을 두 번 터치하면 뚜껑이 열리고 닫힙니다.</p>
+<p id="product-touch-instructions" data-en="Move the joystick to rotate. Double-tap the model to open or close the lid.">조이스틱을 움직여 모델을 돌려보세요. 모델을 두 번 터치하면 뚜껑이 열리고 닫힙니다.</p>
 </div>
 </div>
 <div id="product-photo-fallback"><button class="product-image" id="product-image" type="button" aria-label="제품 사진 확대"></button><div id="thumbs" class="thumbs"></div></div>
