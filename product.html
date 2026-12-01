@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="HN스마트코리아 제품소개 안내">
 <title data-en="Products | HN Smart Korea">제품소개 | HN스마트코리아</title>
-<link rel="stylesheet" href="style.css?v=product-feature-closeups">
+<link rel="stylesheet" href="style.css?v=product-orbit">
 <script defer src="data.js"></script>
 <script defer src="site.js?v=installation-submenu"></script>
 <script>
@@ -18,6 +18,7 @@
   const productSectionPage = productSectionPages[location.hash];
   if (productSectionPage) location.replace(productSectionPage);
 </script>
+<script defer src="cover-scene.min.js?v=product-orbit"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main" data-en="Skip to content">본문으로 건너뛰기</a>
@@ -56,7 +57,13 @@
 <div class="wrap"><h1 id="product-title" data-en="Products">제품소개</h1></div>
 </section>
 <section id="product" class="section wrap company-story" aria-labelledby="product-detail-title">
-<div class="product-card"><button class="product-image" id="product-image" type="button" aria-label="제품 사진 확대"></button><div id="thumbs" class="thumbs"></div></div>
+<div class="product-card">
+<div id="product-model" hidden>
+<div class="product-model-stage" tabindex="0" role="group" aria-label="HN-684 3D" aria-describedby="product-model-instructions"></div>
+<p id="product-model-instructions" data-en="Drag the model or use the arrow keys to rotate.">드래그하거나 방향키를 눌러 제품을 돌려보세요.</p>
+</div>
+<div id="product-photo-fallback"><button class="product-image" id="product-image" type="button" aria-label="제품 사진 확대"></button><div id="thumbs" class="thumbs"></div></div>
+</div>
 <div><h2 id="product-detail-title" data-en="Manhole fall-prevention cover">맨홀 추락방지 안전커버</h2><p data-en="The HN-684 uses an independent frame fitted below the existing manhole lid. The hinged cover remains attached to its frame, helping protect pedestrians and maintenance crews.">HN-684는 기존 맨홀 뚜껑 아래에 독립적으로 고정하는 안전장치입니다. 고정틀과 도어를 경첩으로 연결해 상부 뚜껑 이탈 시 보행자와 작업자의 추락 위험을 줄입니다.</p><p data-en="The cover is designed for situations such as sewer backflow during heavy rainfall, damage or displacement of the upper lid after external impact, and planned maintenance that requires opening the manhole.">집중호우로 하수가 역류하거나 외부 충격으로 상부 뚜껑이 파손·이탈하는 상황, 유지보수를 위해 맨홀을 개방하는 상황을 고려한 제품입니다.</p></div>
 </section>
 </main>
