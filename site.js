@@ -361,13 +361,13 @@ function revealPageContent() {
  if (!('IntersectionObserver' in window)) return;
 
  const observer = new IntersectionObserver((entries) => {
-  for (const {target, isIntersecting} of entries) {
-   if (!isIntersecting) continue;
+  for (const {target, isIntersecting, boundingClientRect} of entries) {
+   if (!isIntersecting || boundingClientRect.height === 0) continue;
    target.classList.remove('section-reveal-pending');
    target.classList.add('section-reveal-entered');
    observer.unobserve(target);
   }
- });
+ }, {rootMargin: '0px 0px -36px 0px'});
 
  const media = `
   main .company-story > :is(.product-card, figure),
