@@ -379,7 +379,6 @@ main section[tabindex="-1"]:focus-visible{outline:none}
 #events .card{display:flex;flex-direction:column;background:var(--card-gray)}
 #events{gap:clamp(14px,3vw,36px)}
 #events .card img{aspect-ratio:4 / 3}
-#events .event-card small{justify-self:start;color:var(--yellow);font-weight:750}
 #events .card>span{flex:1;width:100%;grid-template-rows:auto auto 1fr auto;gap:8px;padding:clamp(14px,1.8vw,22px)}
 .event-description,.event-location{color:var(--muted);font-size:.9rem;line-height:1.55}
 .event-location{padding-top:6px;border-top:1px solid var(--line)}
