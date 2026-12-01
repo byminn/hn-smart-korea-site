@@ -418,3 +418,16 @@ html[lang="en"] #cover-hero [data-chapter="intro"] h1{font-weight:700}
 .application-cards h3{margin:0 0 8px;font-size:clamp(1.12rem,1.7vw,1.375rem)}
 .application-cards p{margin:0;color:var(--muted)}
 @media(max-width:680px){.application-cards{grid-template-columns:minmax(0,1fr)}}
+
+#projects,.installation-media{padding-block:clamp(40px,6vw,78px)}
+.installation-heading{display:grid;gap:8px;margin-bottom:clamp(20px,3vw,32px)}
+.installation-heading h2{margin:0;font-size:clamp(1.5rem,2.6vw,2.125rem);line-height:1.25}
+.installation-heading p{margin:0;color:var(--muted);line-height:1.6}
+#cases{gap:clamp(16px,2.4vw,28px)}
+#cases .card>span{grid-template-rows:auto auto;align-content:start;gap:5px}
+#cases .card strong{grid-row:1;overflow-wrap:anywhere}
+.installation-media .video-grid{margin:0}
+.installation-download{display:inline-flex;margin-top:24px}
+@media (min-width:521px) and (max-width:900px){
+  #cases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
