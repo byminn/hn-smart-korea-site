@@ -21,6 +21,10 @@ footer{border-top:1px solid var(--line)}
 .header nav .nav-contact{display:none}
 .subpage h1{font-size:clamp(2rem,3.6vw,3.7rem);letter-spacing:-.062em;line-height:1.16;margin:0}
 .subpage-heading{text-align:center}
+.subpage > .subpage-heading,
+.subpage > .subpage-heading :is(.wrap,h1){
+  animation:none;transition:none;transform:none;opacity:1
+}
 .section-head.subpage-heading{grid-template-columns:minmax(0,1fr);justify-items:center}
 .section-head.subpage-heading>p{max-width:65ch}
 .subpage>.section{padding-top:clamp(48px,6vw,82px)}
