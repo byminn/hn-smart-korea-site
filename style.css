@@ -504,8 +504,8 @@ footer:has(.footer-information){background:var(--white);color:var(--ink)}
   margin-block:0;padding-block:clamp(14px,2vw,26px);text-align:center
 }
 .footer-information-grid > div{min-width:0}
-.footer-information-grid dt{font-size:.8rem;font-weight:700;margin-bottom:5px}
-.footer-information-grid dd{margin:0;color:var(--muted);font-size:.9rem;line-height:1.5;overflow-wrap:anywhere}
+.footer-information-grid dt{font-size:calc(.8rem + 2pt);font-weight:700;margin-bottom:5px}
+.footer-information-grid dd{margin:0;color:var(--muted);font-size:calc(.9rem + 2pt);line-height:1.5;overflow-wrap:anywhere}
 .footer-information-grid a{font-weight:650}
 .footer-information-grid a:hover{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:680px){
