@@ -357,10 +357,8 @@ html[lang="en"] #cover-hero [data-chapter="intro"] h1{font-weight:700}
 #certificates{scroll-margin-top:88px}
 
 .credential-showcase{background:var(--white);color:var(--ink)}
-.credential-showcase .credential-intro{margin-bottom:clamp(38px,6vw,82px)}
+.credential-intro{max-width:65ch}
 .credential-showcase :is(p:not(.eyebrow),dd){color:var(--muted)}
-.credential-photo{aspect-ratio:4 / 3;overflow:hidden;border-radius:10px}
-.credential-photo img{width:100%;height:100%;object-fit:cover;object-position:center 56%}
 .credential-showcase .cert-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 
 
