@@ -456,3 +456,21 @@ html[lang="en"] #cover-hero [data-chapter="intro"] h1{font-weight:700}
 
 .work-management-steps{display:grid;gap:16px;padding-inline-start:1.5rem;margin-block:0 24px}
 .work-management-steps li{padding-inline-start:4px}
+
+.feature-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,52px);margin-bottom:28px}
+.feature-category h2{
+  margin:0;padding:18px clamp(16px,2.4vw,28px);border-radius:8px;
+  background:var(--dark);color:#fff;font-size:clamp(1.25rem,2vw,1.55rem);line-height:1.35
+}
+#features .feature-category article{
+  grid-template-columns:clamp(96px,11vw,150px) minmax(0,1fr);
+  gap:clamp(14px,2vw,24px)
+}
+.feature-category article:first-child{border-top:0}
+@media(max-width:900px){
+  .feature-categories{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:480px){
+  #features .feature-category article{grid-template-columns:minmax(0,1fr)}
+  .feature-category .feature-closeup{width:100%;aspect-ratio:16 / 10}
+}
