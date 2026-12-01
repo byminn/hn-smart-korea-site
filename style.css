@@ -473,3 +473,18 @@ html[lang="en"] #cover-hero [data-chapter="intro"] h1{font-weight:700}
   display:block;width:100%;height:clamp(300px,42vw,460px);
   border:1px solid var(--line);border-radius:8px;margin-bottom:20px
 }
+
+.directions-cards{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(14px,3vw,36px);margin:0 0 24px
+}
+.directions-cards > div{
+  min-width:0;padding:clamp(16px,2.4vw,28px);
+  background:var(--soft);border:1px solid var(--line);border-radius:8px
+}
+.directions-cards dt{color:var(--muted);font-weight:700;margin-bottom:10px}
+.directions-cards dd{margin:0;overflow-wrap:anywhere}
+.directions-cards a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:680px){
+  .directions-cards{grid-template-columns:minmax(0,1fr)}
+}

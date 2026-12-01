@@ -372,7 +372,8 @@ function revealPageContent() {
  const media = `
   main .company-story > :is(.product-card, figure),
   main .safety-topic-image, main .feature-closeup, main .application-cards article,
-  main #events .card, main .installation-case, main .cert-grid a, main .installation-media .media-button
+  main #events .card, main .installation-case, main .cert-grid a, main .installation-media .media-button,
+  main .directions-cards > div, main .directions-map
  `;
  const copy = `
   main .company-story > div:not(.safety-topic-image, .product-card),
@@ -383,8 +384,7 @@ function revealPageContent() {
   main .installation-heading:not(.company-story .installation-heading),
   main .work-management-steps > li, main #work-management > p,
   main .credential-intro, main .credential-detail > :is(h2, dl),
-  main #filters, main .installation-download,
-  main #contact address
+  main #filters, main .installation-download
  `;
 
  function observeContent(root) {
