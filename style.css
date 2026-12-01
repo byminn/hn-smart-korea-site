@@ -468,3 +468,8 @@ html[lang="en"] #cover-hero [data-chapter="intro"] h1{font-weight:700}
     from{opacity:0;transform:translateX(calc(-1 * clamp(48px,9vw,132px)))}
   }
 }
+
+.directions-map{
+  display:block;width:100%;height:clamp(300px,42vw,460px);
+  border:1px solid var(--line);border-radius:8px;margin-bottom:20px
+}
