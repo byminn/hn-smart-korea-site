@@ -22,12 +22,12 @@ const eventDetails = [
  ['광주광역시 창업기업 우수제품 전시에서 맨홀 안전커버를 선보였습니다.', 'We showcased the manhole safety cover at the Gwangju startup product exhibition.'],
 ];
 const installationRegions = [
- ['경기 용인', 'Yongin, Gyeonggi', [0]],
- ['서울 양천', 'Yangcheon, Seoul', [1]],
- ['인천 강화', 'Ganghwa, Incheon', [2]],
- ['광주 광산', 'Gwangsan, Gwangju', [3]],
- ['전북 전주', 'Jeonju, Jeonbuk', [4, 5]],
- ['충남 홍성', 'Hongseong, Chungnam', [6]],
+ ['경기 용인', 'Yongin, Gyeonggi', [0], ['용인', 'Yongin', 49, 26]],
+ ['서울 양천', 'Yangcheon, Seoul', [1], ['양천', 'Yangcheon', 29, 21]],
+ ['인천 강화', 'Ganghwa, Incheon', [2], ['강화', 'Ganghwa', 13, 15]],
+ ['광주 광산', 'Gwangsan, Gwangju', [3], ['광산', 'Gwangsan', 32, 62]],
+ ['전북 전주', 'Jeonju, Jeonbuk', [4, 5], ['전주', 'Jeonju', 43, 51]],
+ ['충남 홍성', 'Hongseong, Chungnam', [6], ['홍성', 'Hongseong', 25, 37]],
  ['설치 유형별 사진', 'Photos by installation type', []],
 ];
 const installLabels = [
@@ -176,18 +176,41 @@ function card(title, subheading, file, onOpen, ...details) {
  return item;
 }
 
+function selectInstallationRegion() {
+ state.installation = 0;
+ renderCases();
+}
+
 function renderCases() {
  const slide = find('#installation-slide');
  if (!slide) return;
  const region = find('#installation-region');
+ const markers = find('#installation-markers');
  if (!region.options.length) {
-  installationRegions.forEach(([ko, en], index) => region.add(new Option(t(ko, en), index)));
-  region.addEventListener('change', () => {
-   state.installation = 0;
-   renderCases();
+  installationRegions.forEach(([ko, en, , marker], index) => {
+   region.add(new Option(t(ko, en), index));
+   if (!marker) return;
+   const [, , x, y] = marker;
+   const pin = button('', () => {
+    region.selectedIndex = index;
+    selectInstallationRegion();
+   }, 'installation-pin');
+   pin.style.left = x + '%';
+   pin.style.top = y + '%';
+   pin.dataset.region = index;
+   markers.append(pin);
   });
+  region.addEventListener('change', selectInstallationRegion);
  }
+ markers.setAttribute('aria-label', t('설치 지역 지도','Installation map'));
  installationRegions.forEach(([ko, en], index) => { region.options[index].textContent = t(ko, en); });
+ for (const pin of markers.children) {
+  const index = Number(pin.dataset.region);
+  const [ko, en, , [shortKo, shortEn]] = installationRegions[index];
+  pin.textContent = t(shortKo, shortEn);
+  pin.setAttribute('aria-label', t(ko, en));
+  pin.setAttribute('aria-pressed', String(index === region.selectedIndex));
+ }
  const [regionKo, regionEn, caseIndexes] = installationRegions[region.selectedIndex];
  const labels = [t('현장 전경','Site overview'), t('설치 전','Before installation'), t('설치 후','After installation')];
  const photos = caseIndexes.length ? caseIndexes.flatMap(caseIndex => {
