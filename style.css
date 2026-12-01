@@ -458,15 +458,5 @@ html[lang="en"] #cover-hero [data-chapter="intro"] h1{font-weight:700}
 .work-management-steps li{padding-inline-start:4px}
 
 .feature-categories{display:grid;gap:clamp(32px,5vw,64px);margin-bottom:28px}
-.feature-category h2{
-  margin:0;color:var(--ink);font-size:clamp(1.25rem,2vw,1.55rem);line-height:1.35
-}
-#features .feature-category article{
-  grid-template-columns:clamp(96px,11vw,150px) minmax(0,1fr);
-  gap:clamp(14px,2vw,24px)
-}
+.feature-category h2{margin:0;color:var(--ink)}
 .feature-category article:first-child{border-top:0}
-@media(max-width:480px){
-  #features .feature-category article{grid-template-columns:minmax(0,1fr)}
-  .feature-category .feature-closeup{width:100%;aspect-ratio:16 / 10}
-}
