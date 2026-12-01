@@ -391,3 +391,7 @@ html[lang="en"] #cover-hero [data-chapter="intro"] h1{font-weight:700}
 .installation-controls{display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,24px);margin-top:12px}
 .installation-controls .button{padding-inline:clamp(8px,2vw,20px)}
 #installation-position{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.installation-region{display:grid;gap:6px;margin-bottom:14px}
+.installation-region label{font-weight:650}
+.installation-region select{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--white);color:var(--ink);font:inherit}

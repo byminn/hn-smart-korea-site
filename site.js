@@ -21,6 +21,15 @@ const eventDetails = [
  ['수출 붐업코리아 행사에서 맨홀 추락방지 안전커버를 소개했습니다.', 'We introduced the manhole fall-prevention cover at Export Boom-Up Korea Week.'],
  ['광주광역시 창업기업 우수제품 전시에서 맨홀 안전커버를 선보였습니다.', 'We showcased the manhole safety cover at the Gwangju startup product exhibition.'],
 ];
+const installationRegions = [
+ ['경기 용인', 'Yongin, Gyeonggi', [0]],
+ ['서울 양천', 'Yangcheon, Seoul', [1]],
+ ['인천 강화', 'Ganghwa, Incheon', [2]],
+ ['광주 광산', 'Gwangsan, Gwangju', [3]],
+ ['전북 전주', 'Jeonju, Jeonbuk', [4, 5]],
+ ['충남 홍성', 'Hongseong, Chungnam', [6]],
+ ['설치 유형별 사진', 'Photos by installation type', []],
+];
 const installLabels = [
  ['블록형 맨홀 · 설치 전','Block-type manhole · Before'],
  ['블록형 맨홀 · 설치 후','Block-type manhole · After'],
@@ -170,18 +179,28 @@ function card(title, subheading, file, onOpen, ...details) {
 function renderCases() {
  const slide = find('#installation-slide');
  if (!slide) return;
+ const region = find('#installation-region');
+ if (!region.options.length) {
+  installationRegions.forEach(([ko, en], index) => region.add(new Option(t(ko, en), index)));
+  region.addEventListener('change', () => {
+   state.installation = 0;
+   renderCases();
+  });
+ }
+ installationRegions.forEach(([ko, en], index) => { region.options[index].textContent = t(ko, en); });
+ const [regionKo, regionEn, caseIndexes] = installationRegions[region.selectedIndex];
  const labels = [t('현장 전경','Site overview'), t('설치 전','Before installation'), t('설치 후','After installation')];
- const photos = assets.cases.flatMap((entry, index) => {
-  const title = t(entry.name, caseNames[index]);
+ const photos = caseIndexes.length ? caseIndexes.flatMap(caseIndex => {
+  const entry = assets.cases[caseIndex];
+  const title = t(entry.name, caseNames[caseIndex]);
   return entry.images.map((file, photoIndex) => [file, title, labels[photoIndex]]);
- });
- photos.push(...installLabels.map((label, index) => [
-  'install-detail-' + (index + 1) + '.webp', t(...label), t('설치 유형별 사진','Installation types'),
- ]));
+ }) : installLabels.map((label, index) => [
+  'install-detail-' + (index + 1) + '.webp', t(...label), t(regionKo, regionEn),
+ ]);
  const index = state.installation;
  const [file, title, label] = photos[index];
  slide.replaceChildren(card(title, label, file, () => showGallery(
-  t('설치사례 사진','Installation photos'), photos.map(([source]) => source),
+  t(regionKo, regionEn), photos.map(([source]) => source),
   photos.map(([, name, detail]) => name + ' · ' + detail), index
  )));
  find('#installation-position').textContent = (index + 1) + ' / ' + photos.length;
