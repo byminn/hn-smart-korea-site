@@ -553,4 +553,9 @@ footer:has(.footer-information){background:var(--soft);color:var(--ink)}
   .subpage > section + #projects{padding-block-start:56px}
   .credential-detail{margin-top:64px}
   .feature-categories{row-gap:48px}
+  :is(#events,#cases),
+  .credential-showcase .cert-grid,
+  .application-cards,
+  .directions-cards,
+  .installation-media .video-grid{row-gap:24px}
 }
