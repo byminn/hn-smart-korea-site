@@ -255,7 +255,7 @@ main section[tabindex="-1"]:focus-visible{outline:none}
 
 .intro-title-line,.intro-sentence{display:block}
 .intro-title-line{white-space:nowrap}
-html[lang="ko"] .home-page{--intro-title-increase:1pt}
+.home-page{--intro-title-increase:1pt}
 html[lang="en"] #cover-hero [data-chapter="intro"] h1{font-weight:700}
 @media(max-width:680px){
  .home-page .chapter-heading h1{font-size:calc(clamp(1.52rem,7vw,2.65rem) + 2pt + var(--intro-title-increase,0px))}
@@ -275,7 +275,7 @@ html[lang="en"] #cover-hero [data-chapter="intro"] h1{font-weight:700}
 .brand-name{font-size:calc(clamp(.76rem,3.6vw,.94rem) - 1pt);font-weight:600;letter-spacing:-.035em}
 @media(min-width:1120px){
  :root{--desktop-type-increase:2pt}
- html[lang="ko"] .home-page{--intro-title-increase:2pt}
+ .home-page{--intro-title-increase:2pt}
  body{font-size:calc(1rem + var(--desktop-type-increase))}
  .brand-name{font-size:calc(1rem + 1pt)}
  .header-inner{gap:18px}
