@@ -159,11 +159,30 @@ function renderCases() {
  const labels = [t('현장 전경','Site overview'), t('설치 전','Before installation'), t('설치 후','After installation')];
  const list = assets.cases.map((entry, index) => {
   const title = t(entry.name, caseNames[index]);
-  return card(title, t('시공 전후 비교','Before and after'), entry.images[2],
-   () => showGallery(title, entry.images, labels, 2));
+  let current = 2;
+  const example = node('article', '', 'installation-case');
+  const item = card(title, labels[current], entry.images[current],
+   () => showGallery(title, entry.images, labels, current));
+  const image = item.querySelector('img');
+  const status = item.querySelector('small');
+  status.setAttribute('aria-live', 'polite');
+
+  function compare() {
+   current = current === 2 ? 1 : 2;
+   image.src = asset(entry.images[current]);
+   status.textContent = labels[current];
+  }
+
+  const controls = node('div', '', 'installation-case-controls');
+  const previous = button('‹', compare);
+  const next = button('›', compare);
+  previous.setAttribute('aria-label', t('이전 사진','Previous photo') + ' · ' + title);
+  next.setAttribute('aria-label', t('다음 사진','Next photo') + ' · ' + title);
+  controls.append(previous, next);
+  example.append(item, controls);
+  return example;
  });
  find('#cases').replaceChildren(...list);
-
 }
 
 function renderEvents() {
