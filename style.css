@@ -368,7 +368,7 @@ main section[tabindex="-1"]:focus-visible{outline:none}
 .credential-showcase .cert-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 
 
-.credential-showcase .cert-grid a{display:grid;align-content:start;text-align:center;padding:8px;border:1px solid var(--line);border-radius:7px;gap:8px;font-size:.875rem;font-weight:500;line-height:1.45}
+.credential-showcase .cert-grid a{display:grid;align-content:start;text-align:center;padding:8px;background:#f2f3f4;border:1px solid var(--line);border-radius:7px;gap:8px;font-size:.875rem;font-weight:500;line-height:1.45}
 .credential-showcase .cert-grid a:hover{text-decoration:underline;text-underline-offset:3px}
 .credential-showcase .cert-grid img{background:white;border-radius:4px}
 @media(max-width:960px){.credential-showcase .cert-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
