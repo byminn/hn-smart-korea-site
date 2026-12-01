@@ -537,3 +537,12 @@ footer:has(.footer-information){background:var(--soft);color:var(--ink)}
 @media(max-width:680px){
   .header-inner{gap:8px}
 }
+
+.home-page #cover-hero [data-chapter="intro"] h1,
+.subpage > .subpage-heading h1{
+  font-size:clamp(2.2rem,4.6vw,4.65rem)
+}
+@media(max-width:395px){
+  .home-page #cover-hero [data-chapter="intro"] h1,
+  .subpage > .subpage-heading h1{font-size:2.05rem}
+}
