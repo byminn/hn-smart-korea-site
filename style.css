@@ -317,7 +317,7 @@ html[lang="en"] #cover-hero [data-chapter="intro"] h1{font-weight:700}
 
 #vision p,#product p,#design p{max-width:65ch;color:var(--muted)}
 #features{scroll-margin-top:88px}
-.credential-detail{margin-top:clamp(32px,5vw,64px)}
+.credential-detail{margin-top:clamp(48px,7vw,88px)}
 .credential-detail dl,.credential-detail .cert-grid{margin-top:18px}
 .credential-detail dl div{display:grid;grid-template-columns:minmax(0,12rem) minmax(0,1fr);gap:8px;padding:12px 0;border-top:1px solid var(--line)}
 .credential-detail dd{margin:0;color:var(--muted)}
