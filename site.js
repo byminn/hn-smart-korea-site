@@ -21,15 +21,6 @@ const eventDetails = [
  ['수출 붐업코리아 행사에서 맨홀 추락방지 안전커버를 소개했습니다.', 'We introduced the manhole fall-prevention cover at Export Boom-Up Korea Week.'],
  ['광주광역시 창업기업 우수제품 전시에서 맨홀 안전커버를 선보였습니다.', 'We showcased the manhole safety cover at the Gwangju startup product exhibition.'],
 ];
-const installationRegions = [
- ['경기 용인', 'Yongin, Gyeonggi', [0], ['용인', 'Yongin', 49, 26]],
- ['서울 양천', 'Yangcheon, Seoul', [1], ['양천', 'Yangcheon', 29, 21]],
- ['인천 강화', 'Ganghwa, Incheon', [2], ['강화', 'Ganghwa', 13, 15]],
- ['광주 광산', 'Gwangsan, Gwangju', [3], ['광산', 'Gwangsan', 32, 62]],
- ['전북 전주', 'Jeonju, Jeonbuk', [4, 5], ['전주', 'Jeonju', 43, 51]],
- ['충남 홍성', 'Hongseong, Chungnam', [6], ['홍성', 'Hongseong', 25, 37]],
- ['설치 유형별 사진', 'Photos by installation type', []],
-];
 const installLabels = [
  ['블록형 맨홀 · 설치 전','Block-type manhole · Before'],
  ['블록형 맨홀 · 설치 후','Block-type manhole · After'],
@@ -76,7 +67,7 @@ if (find('#home') && legacyPages.includes(oldSection)) {
  location.replace(oldSection + '.html' + location.search);
 }
 
-const state = { language: 'ko', year: '2026', product: 5, installation: 0 };
+const state = { language: 'ko', year: '2026', allCases: false, product: 5 };
 const t = (ko, en) => state.language === 'en' ? en : ko;
 const dialog = find('#viewer');
 const viewerBody = find('#viewer-body');
@@ -170,72 +161,25 @@ function renderProduct() {
 function card(title, subheading, file, onOpen, ...details) {
  const item = button('', onOpen, 'card');
  const caption = node('span');
- if (subheading) caption.append(node('small', subheading));
- caption.append(node('strong', title), ...details);
+ caption.append(node('small', subheading), node('strong', title), ...details);
  item.append(picture(file, '', true), caption);
  return item;
 }
 
-function selectInstallationRegion() {
- state.installation = 0;
- renderCases();
-}
-
 function renderCases() {
- const slide = find('#installation-slide');
- if (!slide) return;
- const region = find('#installation-region');
- const markers = find('#installation-markers');
- if (!region.options.length) {
-  installationRegions.forEach(([ko, en, , marker], index) => {
-   region.add(new Option(t(ko, en), index));
-   if (!marker) return;
-   const [, , x, y] = marker;
-   const pin = button('', () => {
-    region.selectedIndex = index;
-    selectInstallationRegion();
-   }, 'installation-pin');
-   pin.style.left = x + '%';
-   pin.style.top = y + '%';
-   pin.dataset.region = index;
-   markers.append(pin);
-  });
-  region.addEventListener('change', selectInstallationRegion);
- }
- markers.setAttribute('aria-label', t('설치 지역 지도','Installation map'));
- installationRegions.forEach(([ko, en], index) => { region.options[index].textContent = t(ko, en); });
- for (const pin of markers.children) {
-  const index = Number(pin.dataset.region);
-  const [ko, en, , [shortKo, shortEn]] = installationRegions[index];
-  pin.textContent = t(shortKo, shortEn);
-  pin.setAttribute('aria-label', t(ko, en));
-  pin.setAttribute('aria-pressed', String(index === region.selectedIndex));
- }
- const [regionKo, regionEn, caseIndexes] = installationRegions[region.selectedIndex];
  const labels = [t('현장 전경','Site overview'), t('설치 전','Before installation'), t('설치 후','After installation')];
- const photos = caseIndexes.length ? caseIndexes.flatMap(caseIndex => {
-  const entry = assets.cases[caseIndex];
-  const title = t(entry.name, caseNames[caseIndex]);
-  return entry.images.map((file, photoIndex) => [file, title, labels[photoIndex]]);
- }) : installLabels.map((label, index) => [
-  'install-detail-' + (index + 1) + '.webp', t(...label), t(regionKo, regionEn),
- ]);
- const summary = find('#installation-selection');
- if (summary) summary.textContent = t(regionKo, regionEn) + ' · ' + t(
-  '사진 ' + photos.length + '장', photos.length + ' photos');
- const index = state.installation;
- const [file, title, label] = photos[index];
- slide.replaceChildren(card(title, label, file, () => showGallery(
-  t(regionKo, regionEn), photos.map(([source]) => source),
-  photos.map(([, name, detail]) => name + ' · ' + detail), index
- )));
- find('#installation-position').textContent = (index + 1) + ' / ' + photos.length;
- function move(direction) {
-  state.installation = (index + direction + photos.length) % photos.length;
-  renderCases();
- }
- find('#installation-prev').onclick = () => move(-1);
- find('#installation-next').onclick = () => move(1);
+ const list = assets.cases.map((entry, index) => {
+  const title = t(entry.name, caseNames[index]);
+  const item = card(title, t('시공 전후 비교','Before and after'), entry.images[2],
+   () => showGallery(title, entry.images, labels, 2));
+  item.hidden = !state.allCases && index >= 3;
+  return item;
+ });
+ find('#cases').replaceChildren(...list);
+ const more = find('#more-cases');
+ more.setAttribute('aria-expanded', String(state.allCases));
+ more.setAttribute('aria-controls', 'cases');
+ more.textContent = state.allCases ? t('설치사례 접기','Show fewer installations') : t('설치사례 전체 보기','Show all installations');
 }
 
 function renderEvents() {
@@ -366,6 +310,14 @@ all('[data-lang]').forEach((control) => control.addEventListener('click', () => 
  try { localStorage.setItem('hn-language', language); } catch {}
 }));
 all('[data-video]').forEach((control) => control.addEventListener('click', () => showVideo(control.dataset.video)));
+find('#more-cases')?.addEventListener('click', () => {
+ state.allCases = !state.allCases;
+ renderCases();
+});
+find('#install-detail')?.addEventListener('click', () => {
+ const files = installLabels.map((_, index) => 'install-detail-' + (index + 1) + '.webp');
+ showGallery(t('설치 유형별 사진','Installation types'), files, installLabels.map((label) => t(...label)));
+});
 find('#menu').addEventListener('click', () => setMenu(find('#menu').getAttribute('aria-expanded') !== 'true'));
 const desktopSubmenuHover = matchMedia('(min-width: 1021px)');
 for (const menu of submenus) {
