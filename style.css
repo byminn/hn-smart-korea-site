@@ -453,3 +453,6 @@ html[lang="en"] #cover-hero [data-chapter="intro"] h1{font-weight:700}
   object-fit:contain;object-position:center bottom;
   filter:drop-shadow(0 10px 7px #0006)
 }
+
+.work-management-steps{display:grid;gap:16px;padding-inline-start:1.5rem;margin-block:0 24px}
+.work-management-steps li{padding-inline-start:4px}
