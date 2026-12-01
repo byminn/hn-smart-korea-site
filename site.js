@@ -204,14 +204,24 @@ function renderLanguage(language) {
  find('#close-viewer').setAttribute('aria-label', t('닫기','Close'));
  const hero = find('#hero-product');
  if (hero) hero.alt = t('노란색 맨홀 추락방지 안전커버','Yellow manhole fall-prevention cover');
- find('#certs')?.replaceChildren(...assets.certs.map((cert, index) => {
-  const link = node('a');
-  link.href = asset(cert.file);
-  link.target = '_blank';
-  link.rel = 'noopener';
-  link.append(document.createTextNode(t(cert.name, certNames[index])), node('span', 'PDF'));
-  return link;
- }));
+ for (const grid of all('[data-certificate-group]')) {
+  const cards = assets.certs.flatMap((cert, index) => {
+   const group = cert.name.startsWith('특허증') ? 'patent' : 'status';
+   if (group !== grid.dataset.certificateGroup) return [];
+   const link = node('a');
+   link.href = asset(cert.file);
+   link.target = '_blank';
+   link.rel = 'noopener';
+   const image = node('img');
+   image.src = asset('cert-previews/' + cert.file.replace(/\.pdf$/, '.jpg'));
+   image.alt = '';
+   image.loading = 'lazy';
+   image.decoding = 'async';
+   link.append(image, node('strong', t(cert.name, certNames[index])), node('span', 'PDF'));
+   return [link];
+  });
+  grid.replaceChildren(...cards);
+ }
  historyDescriptions.forEach((description, index) => {
   const [, ko, en] = milestones[index];
   description.textContent = t(ko, en);

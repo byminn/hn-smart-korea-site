@@ -355,3 +355,7 @@ main section[tabindex="-1"]:focus-visible{outline:none}
  #features .features article{grid-template-columns:minmax(0,1fr)}
  .feature-closeup{width:min(100%,240px)}
 }
+
+.credential-detail .cert-grid a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start}
+.credential-detail .cert-grid img{grid-column:1 / -1;width:100%;aspect-ratio:3 / 4;object-fit:contain;background:var(--soft)}
+#certificates{scroll-margin-top:88px}
