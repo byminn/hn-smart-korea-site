@@ -22,7 +22,7 @@ footer{border-top:1px solid var(--line)}
 .subpage h1{font-size:clamp(2rem,3.6vw,3.7rem);letter-spacing:-.062em;line-height:1.16;margin:0}
 .subpage-heading{text-align:center}
 .subpage > .subpage-heading{
-  background-image:linear-gradient(90deg, #13282bb8, #13282bd4 50%, #13282bb8), var(--hero-photo,none);
+  background-image:linear-gradient(90deg, #13282bcc, #13282be0 50%, #13282bcc), var(--hero-photo,none);
   background-size:cover;
   background-position:center
 }
