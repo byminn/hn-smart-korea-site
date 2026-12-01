@@ -372,14 +372,14 @@ html[lang="en"] #cover-hero [data-chapter="intro"] h1{font-weight:700}
 
 #news .exhibition-heading{grid-template-columns:minmax(0,1fr);gap:12px}
 #news .exhibition-heading>p{max-width:65ch}
-#events .card{display:flex;flex-direction:column;background:var(--card-gray)}
-#events{gap:clamp(14px,3vw,36px)}
-#events .card img{aspect-ratio:4 / 3}
-#events .event-card small,#cases .card small{font-size:.78rem;font-weight:550}
-#events .card>span{flex:1;width:100%;grid-template-rows:auto auto 1fr auto;gap:8px;padding:clamp(14px,1.8vw,22px)}
+:is(#events,#cases) .card{display:flex;flex-direction:column;background:var(--card-gray)}
+:is(#events,#cases){gap:clamp(14px,3vw,36px)}
+:is(#events,#cases) .card img{aspect-ratio:4 / 3}
+:is(#events,#cases) .card small{font-size:.78rem;font-weight:550}
+:is(#events,#cases) .card>span{flex:1;width:100%;grid-template-rows:auto auto 1fr auto;gap:8px;padding:clamp(14px,1.8vw,22px)}
 .event-description,.event-location{color:var(--muted);font-size:.9rem;line-height:1.55}
 .event-location{padding-top:6px;border-top:1px solid var(--line)}
-@media(max-width:520px){#events{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){:is(#events,#cases){grid-template-columns:minmax(0,1fr)}}
 #news .filters{justify-content:flex-start;gap:0;border-bottom:1px solid var(--line);margin:0 0 24px}
 #news .filters button{min-height:40px;min-width:0;padding:7px clamp(10px,2.2vw,26px);border:0;border-bottom:2px solid transparent;border-radius:0;background:var(--white);font-weight:550}
 #news .filters button:hover{background:var(--soft)}

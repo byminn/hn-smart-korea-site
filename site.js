@@ -158,10 +158,10 @@ function renderProduct() {
  });
 }
 
-function card(title, subheading, file, onOpen) {
+function card(title, subheading, file, onOpen, ...details) {
  const item = button('', onOpen, 'card');
  const caption = node('span');
- caption.append(node('strong', title), node('small', subheading));
+ caption.append(node('small', subheading), node('strong', title), ...details);
  item.append(picture(file, '', true), caption);
  return item;
 }
@@ -201,13 +201,10 @@ function renderEvents() {
   if (state.year !== 'all' && entry.year !== state.year) return [];
   const title = t(entry.name, eventNames[index]);
   const [ko, en, placeKo, placeEn] = eventDetails[index];
-  const item = button('', () => showGallery(title, entry.images), 'card event-card');
-  const caption = node('span');
-  caption.append(node('small', eventDates[index] || entry.year), node('strong', title),
-   node('span', t(ko, en), 'event-description'));
-  if (placeKo) caption.append(node('span', t(placeKo, placeEn), 'event-location'));
-  item.append(picture(entry.images[0], '', true), caption);
-  return [item];
+  const details = [node('span', t(ko, en), 'event-description')];
+  if (placeKo) details.push(node('span', t(placeKo, placeEn), 'event-location'));
+  return [card(title, eventDates[index] || entry.year, entry.images[0],
+   () => showGallery(title, entry.images), ...details)];
  });
  find('#events').replaceChildren(...cards);
 }
