@@ -403,7 +403,7 @@ html[lang="en"] #cover-hero [data-chapter="intro"] h1{font-weight:700}
  #product .product-model-stage:not(:focus-visible) + #product-model-instructions{display:none}
  .product-model-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
  #product .product-model-controls p{grid-area:1 / 1;margin:0;text-align:left;font-size:.85rem}
- .product-model-joystick{grid-area:1 / 2;position:relative;display:grid;place-items:center;width:86px;aspect-ratio:1;border:1px solid #a4b7b4;border-radius:50%;background:var(--soft);cursor:grab;touch-action:none;user-select:none}
+ .product-model-joystick{grid-area:1 / 2;position:relative;display:grid;place-items:center;width:86px;aspect-ratio:1;border:1px solid #a4b7b4;border-radius:50%;background:rgb(255 255 255 / 20%);cursor:grab;touch-action:none;user-select:none}
  .product-model-joystick:active{cursor:grabbing}
  .product-model-joystick::before{content:"";position:absolute;inset:9px;border:1px dashed #a4b7b4;border-radius:50%;pointer-events:none}
  .product-joystick-knob{position:relative;width:34px;aspect-ratio:1;border:1px solid #a68012;border-radius:50%;background:var(--yellow);pointer-events:none}
