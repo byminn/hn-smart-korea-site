@@ -215,6 +215,15 @@ function renderEvents() {
 function renderLanguage(language) {
  state.language = language;
  document.documentElement.lang = language;
+ const map = find('.directions-map');
+ if (map) {
+  const url = new URL(map.src);
+  if (url.searchParams.get('hl') !== language) {
+   url.searchParams.set('hl', language);
+   map.src = url.href;
+  }
+  map.title = t('HN스마트코리아 위치 지도', 'Map of HN Smart Korea’s location');
+ }
  for (const [element, ko, en] of phrases) {
   if (language === 'en') element.textContent = en;
   else element.innerHTML = ko;
