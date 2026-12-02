@@ -471,7 +471,7 @@ html[lang="en"] #cover-hero [data-chapter="intro"] h1{font-weight:700}
     animation:section-slide-in .85s cubic-bezier(.2,.7,.25,1) backwards
   }
   .section-reveal-entered.section-reveal-copy{animation-delay:140ms}
-  .section-reveal-entered:is(:focus-within, :is(a,button):focus > *){animation:none}
+  .section-reveal-entered:not(.installation-case):is(:focus-within, :is(a,button):focus > *){animation:none}
   @keyframes section-slide-in{
     from{opacity:0;transform:translateX(calc(-1 * clamp(48px,9vw,132px)))}
   }
