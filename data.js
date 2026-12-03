@@ -10,6 +10,30 @@ const assets = {
   ],
   "cases": [
     {
+      "name": "전남광주통합특별시 나주시 삼도동 868-2",
+      "nameEn": "868-2, Samdo-dong, Naju",
+      "images": [
+        "field-naju-before.webp",
+        "field-naju-after.webp"
+      ]
+    },
+    {
+      "name": "전남광주통합특별시 영암군 삼호읍 나불리 611-12",
+      "nameEn": "611-12, Nabul-ri, Samho-eup, Yeongam",
+      "images": [
+        "field-yeongam-before.webp",
+        "field-yeongam-after.webp"
+      ]
+    },
+    {
+      "name": "경북 상주시 서문동 18-3",
+      "nameEn": "18-3, Seomun-dong, Sangju",
+      "images": [
+        "field-sangju-before.webp",
+        "field-sangju-after.webp"
+      ]
+    },
+    {
       "name": "용인시 수지구 풍덕천동 666-1",
       "nameEn": "666-1, Pungdeokcheon-dong, Suji-gu, Yongin",
       "images": [
@@ -81,30 +105,6 @@ const assets = {
       "images": [
         "field-buyeo-before.webp",
         "field-buyeo-after.webp"
-      ]
-    },
-    {
-      "name": "전남광주통합특별시 나주시 삼도동 868-2",
-      "nameEn": "868-2, Samdo-dong, Naju",
-      "images": [
-        "field-naju-before.webp",
-        "field-naju-after.webp"
-      ]
-    },
-    {
-      "name": "전남광주통합특별시 영암군 삼호읍 나불리 611-12",
-      "nameEn": "611-12, Nabul-ri, Samho-eup, Yeongam",
-      "images": [
-        "field-yeongam-before.webp",
-        "field-yeongam-after.webp"
-      ]
-    },
-    {
-      "name": "경북 상주시 서문동 18-3",
-      "nameEn": "18-3, Seomun-dong, Sangju",
-      "images": [
-        "field-sangju-before.webp",
-        "field-sangju-after.webp"
       ]
     }
   ],
