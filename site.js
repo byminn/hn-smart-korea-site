@@ -3,11 +3,9 @@ const all = (selector) => [...document.querySelectorAll(selector)];
 const asset = (file) => 'assets/' + file;
 const phrases = all('[data-en]').map((element) => [element, element.innerHTML, element.dataset.en]);
 const imageLabels = all('[data-alt-en]').map(image => [image, image.alt, image.dataset.altEn]);
-const caseNames = ['Ilsan-ri, Yongin', 'Sinjeong-dong, Seoul', 'Gwancheong-ri, Ganghwa', 'Woljeon-dong, Gwangsan-gu', 'Pyeonghwa-dong, Jeonju', 'Pyeonghwa-dong, Jeonju (2)', 'Okam-ri, Hongseong'];
-const eventNames = ['World City Tech Expo', 'Jeonnam–Gwangju Future Industry Expo', 'MEGA-US EXPO 2026', 'Urban Safety Technology Expo', 'FIX 2025', 'Gwangju–Jeonnam Export Festival', 'Korea Safety Industry Expo', 'Vietnam TechnoPark Trade Mission', 'Export Boom-Up Korea Week', 'RISCON Tokyo', 'Korea Public Procurement Expo', 'Export Boom-Up Korea Week', 'Gwangju Startup Product Exhibition'];
-const eventDates = ['2026.10.14–16', '2026.09.02–05', '2026.08.27–29', '2026.10.14–16', '2025.10.22–25', '2025.09.16–17', '2025.09.17–19', '', '', '2025.10.01–03', '', '2024.10', ''];
+const eventNames = ['Jeonnam–Gwangju Future Industry Expo', 'MEGA-US EXPO 2026', 'Urban Safety Technology Expo', 'FIX 2025', 'Gwangju–Jeonnam Export Festival', 'Korea Safety Industry Expo', 'Vietnam TechnoPark Trade Mission', 'Export Boom-Up Korea Week', 'RISCON Tokyo', 'Korea Public Procurement Expo', 'Export Boom-Up Korea Week', 'Gwangju Startup Product Exhibition'];
+const eventDates = ['2026.09.02–05', '2026.08.27–29', '2026.10.14–16', '2025.10.22–25', '2025.09.16–17', '2025.09.17–19', '', '', '2025.10.01–03', '', '2024.10', ''];
 const eventDetails = [
- ['도시 인프라의 안전을 위한 맨홀 추락방지 안전커버를 전시했습니다.', 'We exhibited our manhole fall-prevention cover for urban infrastructure.'],
  ['전시 부스에서 맨홀 안전커버의 구조와 현장 적용 사례를 소개했습니다.', 'Our booth featured the safety cover design and examples of field installations.'],
  ['맨홀 추락방지 안전커버를 해외 참관객에게 소개했습니다.', 'We introduced the manhole fall-prevention cover to international visitors.'],
  ['도시 안전 분야 전시에서 맨홀 추락방지 제품을 선보였습니다.', 'We presented our manhole fall-prevention product at the urban safety exhibition.'],
@@ -21,18 +19,18 @@ const eventDetails = [
  ['수출 붐업코리아 행사에서 맨홀 추락방지 안전커버를 소개했습니다.', 'We introduced the manhole fall-prevention cover at Export Boom-Up Korea Week.'],
  ['광주광역시 창업기업 우수제품 전시에서 맨홀 안전커버를 선보였습니다.', 'We showcased the manhole safety cover at the Gwangju startup product exhibition.'],
 ];
-const certNames = ['Gwangju performance verification', 'ISO 45001 occupational health and safety', 'ISO 9001 quality management', 'K-Mark · HN-648-HD, HN-595-H', 'K-Mark · HN-684', 'Venture business confirmation', 'Women-owned business confirmation', 'Priority procurement recommendation', 'Patent · Manhole safety cover', 'Patent · Odor control', 'Innovative product designation'];
+const certNames = ['Gwangju performance verification', 'ISO 45001 occupational health and safety', 'ISO 9001 quality management', 'K-Mark · HN-648-HD, HN-595-H', 'K-Mark · HN-684', 'Venture business certification', 'Women-owned business certification', 'Priority procurement recommendation', 'Patent · Manhole safety cover', 'Patent · Odor control', 'Innovative product designation'];
 const milestones = [
  ['2026.10','영암군수 표창','Yeongam County commendation'],
  ['2026.09','뿌리산업 발전 유공 표창','Commendation for contributions to foundational industries'],
  ['2025.12','ISO 45001 취득','ISO 45001 obtained'],
  ['2025.06','혁신제품 지정 · 3자단가 계약 · 우수발명품 선정','Innovative product designation, procurement contract and invention recommendation'],
- ['2025.05','벤처기업 확인','Venture business confirmation'],
+ ['2025.05','벤처기업 인증','Venture business certification'],
  ['2025.02','K-마크 성능 인증 (HN-648-HD, HN-595-H)','K-Mark certification (HN-648-HD, HN-595-H)'],
  ['2024.10','K-마크 성능 인증 (HN-684)','K-Mark certification (HN-684)'],
  ['2024.05','광주광역시 실증인증','Gwangju performance verification'],
  ['2024.04','악취저감 관련 특허 등록','Odor-control patent registered'],
- ['2024.02','여성기업 확인 · ISO 9001 취득','Women-owned business confirmation and ISO 9001'],
+ ['2024.02','여성기업 인증 · ISO 9001 취득','Women-owned business certification and ISO 9001'],
  ['2023.08','맨홀용 안전커버 특허 등록','Manhole safety cover patent registered'],
  ['2022.09','에이치엔스마트코리아 법인 설립','HN Smart Korea incorporated'],
 ];
@@ -156,10 +154,12 @@ function card(title, subheading, file, onOpen, ...details) {
 }
 
 function renderCases() {
- const labels = [t('현장 전경','Site overview'), t('설치 전','Before installation'), t('설치 후','After installation')];
- const list = assets.cases.map((entry, index) => {
-  const title = t(entry.name, caseNames[index]);
-  let current = 2;
+ const beforeAfter = [t('설치 전','Before installation'), t('설치 후','After installation')];
+ const list = assets.cases.map((entry) => {
+  const title = t(entry.name, entry.nameEn);
+  const labels = entry.images.length === 3 ? [t('현장 전경','Site overview'), ...beforeAfter] : beforeAfter;
+  const after = entry.images.length - 1;
+  let current = after;
   const example = node('article', '', 'installation-case');
   const item = card(title, labels[current], entry.images[current],
    () => showGallery(title, entry.images, labels, current));
@@ -168,7 +168,7 @@ function renderCases() {
   status.setAttribute('aria-live', 'polite');
 
   function compare() {
-   current = current === 2 ? 1 : 2;
+   current = current === after ? after - 1 : after;
    image.src = asset(entry.images[current]);
    status.textContent = labels[current];
   }

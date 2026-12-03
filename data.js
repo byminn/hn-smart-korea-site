@@ -10,19 +10,11 @@ const assets = {
   ],
   "cases": [
     {
-      "name": "경기 용인시 처인구 모현읍 일산리 242-4",
+      "name": "용인시 수지구 풍덕천동 666-1",
+      "nameEn": "666-1, Pungdeokcheon-dong, Suji-gu, Yongin",
       "images": [
-        "field-1-1.webp",
-        "field-1-2.webp",
-        "field-1-3.webp"
-      ]
-    },
-    {
-      "name": "서울특별시 양천구 신정동989-25",
-      "images": [
-        "field-2-1.webp",
-        "field-2-2.webp",
-        "field-2-3.webp"
+        "field-yongin-before.webp",
+        "field-yongin-after.webp"
       ]
     },
     {
@@ -31,30 +23,31 @@ const assets = {
         "field-3-1.webp",
         "field-3-2.webp",
         "field-3-3.webp"
+      ],
+      "nameEn": "Gwancheong-ri, Ganghwa"
+    },
+    {
+      "name": "전남광주통합특별시 무안군 무안읍 교촌리 1047",
+      "nameEn": "1047, Gyochon-ri, Muan-eup, Muan",
+      "images": [
+        "field-muan-before.webp",
+        "field-muan-after.webp"
       ]
     },
     {
-      "name": "전남광주통합특별시 광산구 월전동 1272",
+      "name": "전북특별자치도 전주시 덕진구 덕진동1가 1442",
+      "nameEn": "1442, Deokjin-dong 1-ga, Deokjin-gu, Jeonju",
       "images": [
-        "field-4-1.webp",
-        "field-4-2.webp",
-        "field-4-3.webp"
+        "field-jeonju-deokjin-before.webp",
+        "field-jeonju-deokjin-after.webp"
       ]
     },
     {
-      "name": "전북특별자치도 전주시 완산구 평화동2가 925",
+      "name": "전북특별자치도 전주시 덕진구동3가 741",
+      "nameEn": "741, Deokjin-gu, Jeonju",
       "images": [
-        "field-5-1.webp",
-        "field-5-2.webp",
-        "field-5-3.webp"
-      ]
-    },
-    {
-      "name": "전북특별자치도 전주시 완산구 평화동2가 925(2)",
-      "images": [
-        "field-6-1.webp",
-        "field-6-2.webp",
-        "field-6-3.webp"
+        "field-jeonju-741-before.webp",
+        "field-jeonju-741-after.webp"
       ]
     },
     {
@@ -63,38 +56,59 @@ const assets = {
         "field-7-1.webp",
         "field-7-2.webp",
         "field-7-3.webp"
+      ],
+      "nameEn": "Okam-ri, Hongseong"
+    },
+    {
+      "name": "대전 서구 용문동 598",
+      "nameEn": "598, Yongmun-dong, Seo-gu, Daejeon",
+      "images": [
+        "field-daejeon-before.webp",
+        "field-daejeon-after.webp"
+      ]
+    },
+    {
+      "name": "충청남도 보령시 동대동 468-1",
+      "nameEn": "468-1, Dongdae-dong, Boryeong",
+      "images": [
+        "field-boryeong-before.webp",
+        "field-boryeong-after.webp"
+      ]
+    },
+    {
+      "name": "충청남도 부여군 은산면 은산리 24-2",
+      "nameEn": "24-2, Eunsan-ri, Eunsan-myeon, Buyeo",
+      "images": [
+        "field-buyeo-before.webp",
+        "field-buyeo-after.webp"
+      ]
+    },
+    {
+      "name": "전남광주통합특별시 나주시 삼도동 868-2",
+      "nameEn": "868-2, Samdo-dong, Naju",
+      "images": [
+        "field-naju-before.webp",
+        "field-naju-after.webp"
+      ]
+    },
+    {
+      "name": "전남광주통합특별시 영암군 삼호읍 나불리 611-12",
+      "nameEn": "611-12, Nabul-ri, Samho-eup, Yeongam",
+      "images": [
+        "field-yeongam-before.webp",
+        "field-yeongam-after.webp"
+      ]
+    },
+    {
+      "name": "경북 상주시 서문동 18-3",
+      "nameEn": "18-3, Seomun-dong, Sangju",
+      "images": [
+        "field-sangju-before.webp",
+        "field-sangju-after.webp"
       ]
     }
   ],
   "events": [
-    {
-      "year": "2026",
-      "name": "월드 시티테크 엑스포",
-      "images": [
-        "event-2026-1-1.webp",
-        "event-2026-1-2.webp",
-        "event-2026-1-3.webp",
-        "event-2026-1-4.webp",
-        "event-2026-1-5.webp",
-        "event-2026-1-6.webp",
-        "event-2026-1-7.webp",
-        "event-2026-1-8.webp",
-        "event-2026-1-9.webp",
-        "event-2026-1-10.webp",
-        "event-2026-1-11.webp",
-        "event-2026-1-12.webp",
-        "event-2026-1-13.webp",
-        "event-2026-1-14.webp",
-        "event-2026-1-15.webp",
-        "event-2026-1-16.webp",
-        "event-2026-1-17.webp",
-        "event-2026-1-18.webp",
-        "event-2026-1-19.webp",
-        "event-2026-1-20.webp",
-        "event-2026-1-21.webp",
-        "event-2026-1-22.webp"
-      ]
-    },
     {
       "year": "2026",
       "name": "전남광주미래산업박람회",
