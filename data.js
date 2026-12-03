@@ -26,31 +26,6 @@ const assets = {
       ]
     },
     {
-      "name": "경북 상주시 서문동 18-3",
-      "nameEn": "18-3, Seomun-dong, Sangju",
-      "images": [
-        "field-sangju-before.webp",
-        "field-sangju-after.webp"
-      ]
-    },
-    {
-      "name": "용인시 수지구 풍덕천동 666-1",
-      "nameEn": "666-1, Pungdeokcheon-dong, Suji-gu, Yongin",
-      "images": [
-        "field-yongin-before.webp",
-        "field-yongin-after.webp"
-      ]
-    },
-    {
-      "name": "인천 강화군 강화읍 관청리 1003-18",
-      "images": [
-        "field-3-1.webp",
-        "field-3-2.webp",
-        "field-3-3.webp"
-      ],
-      "nameEn": "Gwancheong-ri, Ganghwa"
-    },
-    {
       "name": "전남광주통합특별시 무안군 무안읍 교촌리 1047",
       "nameEn": "1047, Gyochon-ri, Muan-eup, Muan",
       "images": [
@@ -75,6 +50,22 @@ const assets = {
       ]
     },
     {
+      "name": "충청남도 부여군 은산면 은산리 24-2",
+      "nameEn": "24-2, Eunsan-ri, Eunsan-myeon, Buyeo",
+      "images": [
+        "field-buyeo-before.webp",
+        "field-buyeo-after.webp"
+      ]
+    },
+    {
+      "name": "충청남도 보령시 동대동 468-1",
+      "nameEn": "468-1, Dongdae-dong, Boryeong",
+      "images": [
+        "field-boryeong-before.webp",
+        "field-boryeong-after.webp"
+      ]
+    },
+    {
       "name": "충남 홍성군 홍성읍 옥암리 1104",
       "images": [
         "field-7-1.webp",
@@ -92,20 +83,29 @@ const assets = {
       ]
     },
     {
-      "name": "충청남도 보령시 동대동 468-1",
-      "nameEn": "468-1, Dongdae-dong, Boryeong",
+      "name": "경북 상주시 서문동 18-3",
+      "nameEn": "18-3, Seomun-dong, Sangju",
       "images": [
-        "field-boryeong-before.webp",
-        "field-boryeong-after.webp"
+        "field-sangju-before.webp",
+        "field-sangju-after.webp"
       ]
     },
     {
-      "name": "충청남도 부여군 은산면 은산리 24-2",
-      "nameEn": "24-2, Eunsan-ri, Eunsan-myeon, Buyeo",
+      "name": "용인시 수지구 풍덕천동 666-1",
+      "nameEn": "666-1, Pungdeokcheon-dong, Suji-gu, Yongin",
       "images": [
-        "field-buyeo-before.webp",
-        "field-buyeo-after.webp"
+        "field-yongin-before.webp",
+        "field-yongin-after.webp"
       ]
+    },
+    {
+      "name": "인천 강화군 강화읍 관청리 1003-18",
+      "images": [
+        "field-3-1.webp",
+        "field-3-2.webp",
+        "field-3-3.webp"
+      ],
+      "nameEn": "Gwancheong-ri, Ganghwa"
     }
   ],
   "events": [
